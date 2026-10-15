@@ -1,0 +1,183 @@
+/* Estilos del andamiaje de la Fase 1.
+   Este archivo se reduce a casi nada cuando el panel de verificacion se
+   elimine; se mantiene porque .principal (el layout en columna) si es
+   definitivo. */
+
+.principal {
+  /* Empuja el footer al fondo cuando el contenido no llena la pantalla.
+     100dvh en lugar de 100vh para no pelear con la barra del navegador movil. */
+  min-height: calc(100dvh - var(--alto-header));
+  display: flex;
+  flex-direction: column;
+}
+
+.verificacion {
+  flex: 1;
+}
+
+/* ---------- Encabezado del panel ---------- */
+
+.distintivo {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--e-2);
+  margin-bottom: var(--e-4);
+  padding: var(--e-2) var(--e-4);
+  background-color: var(--color-superficie);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio-pastilla);
+  box-shadow: var(--sombra-1);
+  font-size: var(--txt-etiqueta);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  /* Se usa --color-cacao y NO --color-chinola-oscuro: este ultimo da 4.14:1
+     sobre blanco y no alcanza el 4.5:1 que exige AA para texto normal
+     (ver nota de contraste en variables.css). */
+  color: var(--color-cacao);
+}
+
+.titulo {
+  font-size: var(--txt-h2);
+  color: var(--color-texto);
+}
+
+.entradilla {
+  max-width: 56ch;
+  margin-top: var(--e-4);
+  color: var(--color-texto-suave);
+}
+
+.subtitulo {
+  margin-top: var(--e-12);
+  margin-bottom: var(--e-5);
+  font-size: var(--txt-h3);
+  color: var(--color-texto);
+}
+
+/* ---------- Lista de comprobaciones ---------- */
+
+.listaChequeo {
+  display: grid;
+  gap: var(--e-3);
+  margin-top: var(--e-8);
+}
+
+.listaChequeo li {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--e-3);
+  padding: var(--e-4);
+  background-color: var(--color-superficie);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio-input);
+  box-shadow: var(--sombra-1);
+  font-size: var(--txt-meta);
+  color: var(--color-texto-suave);
+}
+
+.listaChequeo svg {
+  flex-shrink: 0;
+  margin-top: 3px;
+  color: var(--color-exito);
+}
+
+.listaChequeo code {
+  padding: 2px var(--e-1);
+  background-color: var(--color-superficie-2);
+  border-radius: var(--e-1);
+  font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  font-size: 0.9em;
+}
+
+.listaChequeo strong {
+  color: var(--color-texto);
+}
+
+/* ---------- Muestras de color ---------- */
+
+.muestras {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--e-4);
+}
+
+.muestra {
+  display: flex;
+  align-items: center;
+  gap: var(--e-2);
+  font-size: var(--txt-meta);
+  color: var(--color-texto-suave);
+}
+
+.cuadroColor {
+  width: 32px;
+  height: 32px;
+  border: 1px solid var(--color-borde-fuerte);
+  border-radius: var(--e-2);
+  box-shadow: var(--sombra-1);
+}
+
+/* ---------- Rejilla de imagenes ----------
+   Mobile-first: 2 columnas en 375px, 3 en 768px, 5 en 1280px. */
+
+.rejillaHelados {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--e-4);
+}
+
+.fichaHelado {
+  overflow: hidden;
+  background-color: var(--color-superficie);
+  border: 1px solid var(--color-borde);
+  /* Radio asimetrico de marca: el token "cubeta" */
+  border-radius: var(--radio-cubeta);
+  box-shadow: var(--sombra-1);
+  transition: transform var(--t-base) var(--ease-salida),
+    box-shadow var(--t-base) var(--ease-salida);
+}
+
+.fichaHelado:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--sombra-2);
+}
+
+.imagenHelado {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1 / 1;
+}
+
+.nombreHelado {
+  padding: var(--e-3) var(--e-4) 0;
+  font-family: var(--fuente-display);
+  font-weight: 700;
+  font-size: var(--txt-meta);
+  color: var(--color-texto);
+}
+
+.metaHelado {
+  padding: 0 var(--e-4) var(--e-4);
+  font-size: var(--txt-etiqueta);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--color-texto-tenue);
+}
+
+@media (min-width: 768px) {
+  .rejillaHelados {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--e-6);
+  }
+
+  .listaChequeo {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1280px) {
+  .rejillaHelados {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}

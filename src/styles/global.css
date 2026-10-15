@@ -1,0 +1,178 @@
+/* ==========================================================================
+   GLOBAL.CSS — Reset ligero, estilos base del documento y utilidades minimas
+   --------------------------------------------------------------------------
+   Debe importarse DESPUES de variables.css (ver src/main.jsx), porque consume
+   los tokens definidos alli.
+
+   Aqui solo va lo que es verdaderamente global. Todo lo que pertenezca a un
+   componente va en su propio .module.css.
+   ========================================================================== */
+
+/* ---------- Reset ligero ---------- */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+* {
+  margin: 0;
+}
+
+html {
+  /* Scroll suave para la navegacion por anclas (RF-01.1, fase posterior).
+     Se desactiva mas abajo si el usuario pide menos movimiento (RNF-17). */
+  scroll-behavior: smooth;
+  /* Reserva espacio para el header fijo al saltar a un ancla */
+  scroll-padding-top: var(--alto-header);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  min-height: 100vh;
+  background-color: var(--color-fondo);
+  color: var(--color-texto);
+  font-family: var(--fuente-cuerpo);
+  font-size: var(--txt-body);
+  line-height: 1.6;
+  /* Suavizado de fuentes: las dos familias son geometricas y se ven mejor asi */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Titulos: familia display y line-height ajustado. Los tamanos los define cada
+   componente con los tokens --txt-*, no se imponen aqui. */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--fuente-display);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+/* Las imagenes nunca desbordan su contenedor y no arrastran el baseline */
+img,
+picture,
+svg,
+video {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+/* Los controles de formulario heredan la tipografia en lugar de usar la del SO */
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+}
+
+ul,
+ol {
+  padding: 0;
+  list-style: none;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* ---------- Foco visible (accesibilidad, RNF-04) ----------
+   Anillo de foco unico y consistente en todo el sitio. Se usa :focus-visible
+   para que el mouse no dispare el anillo, pero el teclado si. */
+:focus-visible {
+  outline: 3px solid var(--color-foco);
+  outline-offset: 2px;
+  border-radius: var(--e-1);
+}
+
+/* ---------- Preferencia de movimiento reducido (RNF-17) ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ==========================================================================
+   UTILIDADES
+   Deliberadamente pocas. Esto no es un framework de utilidades: si una regla
+   solo la usa un componente, va en su .module.css.
+   ========================================================================== */
+
+/* Centra el contenido y aplica el margen lateral de pagina.
+   Es la unica forma permitida de limitar el ancho de una seccion. */
+.contenedor {
+  width: 100%;
+  max-width: var(--ancho-max);
+  margin-inline: auto;
+  padding-inline: var(--margen-pagina);
+}
+
+/* Separacion vertical estandar entre secciones de la pagina */
+.seccion {
+  padding-block: var(--pad-seccion);
+}
+
+/* Visible solo para lectores de pantalla. Necesario para las regiones
+   aria-live y para titulos de seccion que no deben verse (RNF-07). */
+.solo-lectores {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Enlace "saltar al contenido": oculto hasta recibir foco con el teclado */
+.saltar-al-contenido {
+  position: absolute;
+  top: var(--e-2);
+  left: var(--e-2);
+  z-index: 100;
+  padding: var(--e-3) var(--e-4);
+  background-color: var(--color-superficie);
+  color: var(--color-texto);
+  font-size: var(--txt-meta);
+  font-weight: 600;
+  border-radius: var(--radio-input);
+  box-shadow: var(--sombra-2);
+  transform: translateY(-200%);
+  transition: transform var(--t-base) var(--ease-salida);
+}
+
+.saltar-al-contenido:focus-visible {
+  transform: translateY(0);
+}

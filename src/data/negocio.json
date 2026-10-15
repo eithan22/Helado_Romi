@@ -1,0 +1,23 @@
+{
+  "nombre": "La Receta del Abuelo",
+  "eslogan": "Helados artesanales, receta familiar",
+  "whatsapp": "18295980857",
+  "instagram": "@larecetadelabuelo.rd",
+  "horario": [
+    { "dia": "Lunes", "abre": "10:00", "cierra": "20:00" },
+    { "dia": "Martes", "abre": "10:00", "cierra": "20:00" },
+    { "dia": "Miércoles", "abre": "10:00", "cierra": "20:00" },
+    { "dia": "Jueves", "abre": "10:00", "cierra": "20:00" },
+    { "dia": "Viernes", "abre": "10:00", "cierra": "21:00" },
+    { "dia": "Sábado", "abre": "10:00", "cierra": "21:00" },
+    { "dia": "Domingo", "abre": null, "cierra": null }
+  ],
+  "ubicacion": "Santo Domingo, D.N., República Dominicana",
+  "zonaEntrega": "Pedidos por encargo en Santo Domingo, D.N.",
+  "mapaEmbedUrl": null,
+  "historia": {
+    "titulo": "Todo empezó por una receta de la casa.",
+    "texto": "La Receta del Abuelo nació en una cocina de Santo Domingo, con una receta que lleva años pasando de mano en mano en la familia. Nada de fórmulas raras: leche, fruta de verdad y paciencia.\n\nEl Abuelo Chío es la cara de todo esto. Él es quien le pone el nombre, el humor y el gusto por hacer las cosas despacio. Por eso cada tanda sale pequeña: si no sabe como en casa, no sale.\n\nHoy lo preparamos por encargo. Nos escribes, elegimos juntos los sabores y te lo tenemos listo. Así de sencillo, como lo haría la familia.",
+    "foto": "/img/marca/logo-badge-hd.png"
+  }
+}

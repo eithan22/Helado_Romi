@@ -1,0 +1,20 @@
+/* Footer base. Comparte el fondo "vitrina" del header para cerrar la pagina
+   con el mismo tono oscuro con el que abre. */
+
+.footer {
+  margin-top: auto;
+  background-color: var(--color-vitrina);
+  border-top: 1px solid var(--color-borde-vitrina);
+  padding-block: var(--e-8);
+}
+
+.interior {
+  display: flex;
+  flex-direction: column;
+  gap: var(--e-2);
+}
+
+.derechos {
+  font-size: var(--txt-meta);
+  color: var(--color-texto-inv-suave);
+}

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <rect width="1200" height="630" fill="#26191C"/>
+  <circle cx="1040" cy="120" r="150" fill="#FFB627" opacity=".18"/>
+  <circle cx="120" cy="560" r="110" fill="#4FA98A" opacity=".20"/>
+  <circle cx="930" cy="330" r="128" fill="#FFB627"/>
+  <circle cx="893" cy="292" r="36" fill="#FFF8E7" opacity=".30"/>
+  <path d="M868 366h124l-20 158q-3 20-23 20h-38q-20 0-23-20Z" fill="#FFF8E7"/>
+  <text x="96" y="286" font-family="Verdana, Geneva, sans-serif" font-size="86" font-weight="bold" fill="#FBF3EA">Helados Romi</text>
+  <text x="96" y="366" font-family="Verdana, Geneva, sans-serif" font-size="40" fill="#CDB9B6">Helado casero, fruta de verdad</text>
+  <rect x="96" y="430" width="340" height="68" rx="34" fill="#0F7A4E"/>
+  <text x="266" y="474" font-family="Verdana, Geneva, sans-serif" font-size="28" font-weight="bold" fill="#FBF3EA" text-anchor="middle">Pide por WhatsApp</text>
+</svg>

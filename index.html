@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- SEO basico (RNF-08) -->
+    <title>Helados Romi — Helado casero y fruta de verdad | Pedidos por WhatsApp</title>
+    <meta
+      name="description"
+      content="Helados caseros artesanales hechos con fruta de verdad. Mira la vitrina de sabores y haz tu pedido por WhatsApp."
+    />
+    <meta name="theme-color" content="#E8F0E9" />
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/favicon.svg" />
+
+    <!--
+      Open Graph y Twitter Cards (RNF-09).
+      PENDIENTE FASE 8: og:image es un SVG placeholder y WhatsApp NO renderiza
+      SVG en las previsualizaciones de enlace. Antes de desplegar hay que
+      reemplazarlo por un PNG o JPG real de 1200x630 y poner la URL absoluta
+      del sitio en og:url y og:image (las rutas relativas no funcionan al
+      compartir el enlace).
+    -->
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_DO" />
+    <meta property="og:site_name" content="Helados Romi" />
+    <meta property="og:title" content="Helados Romi — Helado casero, fruta de verdad" />
+    <meta
+      property="og:description"
+      content="Helados caseros artesanales hechos con fruta de verdad. Mira la vitrina de sabores y haz tu pedido por WhatsApp."
+    />
+    <meta property="og:image" content="/og-imagen.svg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Helados Romi — Helado casero, fruta de verdad" />
+    <meta
+      name="twitter:description"
+      content="Helados caseros artesanales hechos con fruta de verdad. Pide por WhatsApp."
+    />
+    <meta name="twitter:image" content="/og-imagen.svg" />
+
+    <!--
+      Google Fonts: Gabarito (display) y Hanken Grotesque (cuerpo/UI).
+      Se cargan por <link> en lugar de paquete npm, segun la direccion aprobada.
+      'preconnect' abre la conexion antes de que el CSS la pida y
+      'display=swap' evita texto invisible mientras la fuente descarga.
+    -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Gabarito:wght@400..900&family=Hanken+Grotesque:wght@300..800&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div id="raiz"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

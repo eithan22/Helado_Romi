@@ -1,0 +1,57 @@
+/* Header base. Fondo "vitrina" (oscuro) para que la marca resalte sobre el
+   fondo menta de la pagina. */
+
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background-color: var(--color-vitrina);
+  border-bottom: 1px solid var(--color-borde-vitrina);
+  /* La transicion ya esta lista para el cambio de altura de RF-01.3 */
+  transition: padding-block var(--t-medio) var(--ease-salida);
+  padding-block: var(--e-3);
+}
+
+.interior {
+  display: flex;
+  flex-direction: column;
+  gap: var(--e-1);
+}
+
+.nombre {
+  font-family: var(--fuente-display);
+  font-size: var(--txt-h3);
+  font-weight: 800;
+  letter-spacing: -0.015em;
+  color: var(--color-texto-inv);
+}
+
+.eslogan {
+  font-size: var(--txt-etiqueta);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--color-chinola);
+}
+
+/* Desde tablet: marca y eslogan en una sola linea, separados por un punto */
+@media (min-width: 768px) {
+  .interior {
+    flex-direction: row;
+    align-items: baseline;
+    gap: var(--e-3);
+  }
+
+  .nombre {
+    font-size: var(--txt-precio);
+  }
+
+  .eslogan {
+    color: var(--color-texto-inv-suave);
+  }
+
+  .eslogan::before {
+    content: '•';
+    margin-right: var(--e-3);
+    color: var(--color-chinola);
+  }
+}
