@@ -1,0 +1,94 @@
+/* ==========================================================================
+   "TANDA POR TANDA, COMO EN LA CASA" — docs/06-diseno.md §6.1.4
+   Derivados: el gap de la rejilla y los márgenes internos.
+   ========================================================================== */
+
+.seccionRosa {
+  background-color: var(--rosa);
+}
+
+.rejilla {
+  display: grid;
+  grid-template-columns: 0.85fr 1.15fr;
+  gap: clamp(40px, 6vw, 88px);
+  align-items: center;
+}
+
+/* Mismo arco del Hero (§4.3), aquí sin polaroid */
+.arco {
+  width: 100%;
+  max-width: 460px;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border-radius: var(--radio-pastilla) var(--radio-pastilla) var(--r) var(--r);
+  background-color: var(--leche);
+  box-shadow: var(--sombra-arco);
+}
+
+.arco img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.titulo {
+  font-size: clamp(32px, 4.2vw, 52px);
+}
+
+.it {
+  font-family: var(--italica);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 1.08em;
+  letter-spacing: 0;
+  color: var(--fresa);
+}
+
+.apoyo {
+  max-width: 540px;
+  margin-top: 16px;
+  font-size: clamp(17px, 1.4vw, 19px);
+  color: var(--gris);
+}
+
+.puntos {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  margin-top: 36px;
+}
+
+.punto {
+  display: flex;
+  align-items: baseline;
+  gap: 18px;
+}
+
+.romano {
+  flex-shrink: 0;
+  min-width: 44px;
+  font-family: var(--italica);
+  font-style: italic;
+  font-size: 34px;
+  line-height: 1;
+  color: var(--fresa);
+}
+
+.puntoTitulo {
+  font-size: clamp(22px, 2vw, 26px);
+}
+
+.puntoTexto {
+  margin-top: 4px;
+  color: var(--gris);
+}
+
+@media (max-width: 900px) {
+  .rejilla {
+    grid-template-columns: 1fr;
+  }
+
+  .arco {
+    margin-inline: auto;
+  }
+}

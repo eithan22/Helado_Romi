@@ -2,8 +2,8 @@
 
 **Proyecto:** La Receta del Abuelo — Helados artesanales, Santo Domingo
 **Fecha:** 2026-10-02
-**Última actualización:** 2026-10-14 (ver §10 Registro de cambios)
-**Depende de:** `04-srs.md` v2.0.0 (pendiente de aprobación)
+**Última actualización:** 2026-12-15 (ver §10 Registro de cambios)
+**Depende de:** `04-srs.md` v2.2.0 (pendiente de aprobación)
 
 > Este documento es diseño técnico, no código de producción. Describe estructura,
 > contratos de funciones/hooks y decisiones de diseño interno para que Frontend y
@@ -35,14 +35,14 @@ src/
 │
 ├── components/
 │   ├── layout/            # Layout, BarraAnuncio, Header, NavPrincipal, BandaEncabezado, Footer
-│   ├── secciones/          # Hero, CualEsElTuyo/FilaFavorito, BandaSaborDestacado, BandaCircular,
-│   │                       # HistoriaNegocio, CanalWhatsApp, DatosNegocio
-│   ├── catalogo/           # FiltroCategorias, RejillaSabores, TarjetaSabor, FotoSabor,
-│   │                       # LaCarta/GrupoCarta/FilaCarta — todo lo que conoce qué es un sabor
-│   └── ui/                 # Boton, Chip, Pastilla, Feston, Ruta, Titular, FotoArco,
+│   ├── secciones/          # Hero, CualEsElTuyo (selector de favoritos), HistoriaNegocio,
+│   │                       # CanalWhatsApp, DatosNegocio, PedidoEnTresPasos, FormularioContacto
+│   ├── catalogo/           # FiltroCategorias, LaCarta/GrupoCarta/FilaCarta — único catálogo,
+│   │                       # todo lo que conoce qué es un sabor
+│   └── ui/                 # Boton, Chip, Feston (toldo + festón), Ruta, Titular, FotoArco,
 │                            # FotoCircular, Polaroid, TarjetaDato, IconoWhatsApp — sin dominio
 │
-├── hooks/                  # useHorario, useFiltroCategoria, useAcordeonUnico, useHeaderCompacto
+├── hooks/                  # useHorario, useFiltroCategoria, useSelectorFavorito, useHeaderCompacto
 ├── utils/                  # whatsapp.js, catalogo.js, formato.js, horario.js — funciones puras
 │
 └── styles/                 # variables.css (tokens de 06-diseno), global.css
@@ -98,27 +98,34 @@ se orquesta, no se calcula).
   navegación por anclas": ya no existen anclas (`#destacados`, `#vitrina`, etc.) en
   ningún lugar del código.
 
-### 2.2 Flujo de pedido directo por WhatsApp (sin estado)
+### 2.2 Flujo de pedido: catálogo → Contacto → WhatsApp (sin estado)
 
-No hay reducer, no hay contexto, no hay `dispatch`. La secuencia completa, por sabor:
+No hay reducer, no hay contexto, no hay `dispatch`. **En la Versión final ninguna fila
+del catálogo abre WhatsApp directamente** (`06-diseno` §8.1): es un embudo único hacia
+`/contacto`. La secuencia completa:
 
 ```
-Click en "Pedir este sabor" (TarjetaSabor)
-  → construirMensajeSabor(helado, { cantidad: 1 })     // utils/whatsapp.js
-  → construirEnlaceWhatsApp(negocio.whatsapp, mensaje)  // utils/whatsapp.js
+Click en "Pedir →" (FilaCarta, siempre un <a>)
+  → navega a /contacto
+
+Click en "Enviar por WhatsApp" (FormularioContacto)
+  → construirMensajeFormulario(datosDelFormulario)      // utils/whatsapp.js
+  → construirEnlaceWhatsApp(negocio.whatsapp, mensaje)   // utils/whatsapp.js
   → window.open(enlace, "_blank", "noopener,noreferrer")
 ```
 
-No se guarda nada en memoria entre un click y el siguiente: cada botón "Pedir este
-sabor" es autosuficiente y recibe el `helado` completo como prop. El botón "Pedir"
-del header y el CTA "Pedir por WhatsApp" del Hero siguen la misma mecánica, pero con
-`construirMensajeGenerico()` en vez de `construirMensajeSabor(...)`.
+No se guarda nada en memoria entre un click y el siguiente: `FormularioContacto` lee
+sus propios campos al pulsar el botón y arma el mensaje en el mismo evento. El botón
+"Pedir" del header, el CTA "Pedir por WhatsApp" del Hero, las bandas de llamada y la
+tarjeta de WhatsApp de Contacto siguen la misma mecánica que antes, con
+`construirMensajeGenerico()` en vez de `construirMensajeFormulario(...)`.
 
-**Comportamiento con `disponible: false`:** el componente `TarjetaSabor` no renderiza
-un `<a>` funcional para el botón, sino un elemento no accionable (`<span>`/`<button
-disabled>`, a definir por Frontend) con el texto "Avísame cuando vuelva" (texto
-propuesto en `06-diseno` §8.1, pendiente de confirmación — P-14). No se llama a
-`construirMensajeSabor` en ese caso.
+**Comportamiento con `disponible: false`:** `FilaCarta` sigue renderizando un `<a>`
+funcional hacia `/contacto` (es el mismo embudo que cualquier otra fila); solo cambia
+el texto de la acción a "Avísame cuando vuelva" y el `aria-label` (cerrado, P-14), y
+se aplican los estilos de agotado (nombre tachado, foto en escala de grises). No hay
+ningún elemento `disabled` ni `aria-disabled`, porque la acción real (escribir por
+Contacto) sigue disponible.
 
 ### 2.3 Por qué no hay estado global (justificación de diseño)
 
@@ -162,14 +169,20 @@ combinado con el filtro) fue retirado en la v2.0.0 porque no se observó en `06-
 lugar donde se agregaría `textoBusqueda`/`setTextoBusqueda`, combinando ambos
 filtros con AND — no se implementa mientras no se confirme.
 
-### `useAcordeonUnico()`
-Hook genérico (sin dominio) para "un panel abierto a la vez", usado por
-`CualEsElTuyo`/`FilaFavorito` (RF-13). Expone:
-- `indiceAbierto` → `number | null`
-- `alternar(indice)` → cierra el que estuviera abierto si es distinto, o cierra el
-  actual si se vuelve a pulsar el mismo.
-- `estaAbierto(indice)` → `boolean`, para que cada `FilaFavorito` decida su propio
-  `aria-expanded`.
+### `useSelectorFavorito(sabores, intervalo = 4500)`
+Hook de dominio (vive junto a `CualEsElTuyo`, RF-13; no es agnóstico como los demás
+de este archivo, porque conoce la lista de favoritos). **Reemplaza a
+`useAcordeonUnico`**: el patrón real no es un acordeón con `aria-expanded`/
+`aria-controls`, es un grupo de botones `aria-pressed` con autoplay. Expone:
+- `indiceActivo` → `number`, siempre uno activo (no `null`): arranca en `0`.
+- `activar(indice)` → cambia el sabor activo; se llama tanto en `onClick` como en
+  `onMouseEnter` del mismo botón.
+- `estaActivo(indice)` → `boolean`, para que cada botón decida su propio
+  `aria-pressed`.
+- Internamente corre un intervalo de `4500` ms que llama a `activar` con el
+  siguiente índice, y se cancela de forma permanente en la primera llamada manual a
+  `activar` (clic o `hover`) o si `matchMedia('(prefers-reduced-motion: reduce)')`
+  es verdadero al montar.
 
 ### `useHeaderCompacto(umbral = UMBRAL_SCROLL_HEADER)`
 Recibe el umbral de scroll de `config.js` (80px). Expone `compacto` → `boolean`.
@@ -204,21 +217,27 @@ texto del día, que en el JSON lleva tilde y mayúscula de forma inconsistente �
   por `FiltroCategorias` (RF-16) y por `useFiltroCategoria`.
 - `obtenerDestacados(helados)` → arreglo de helados con `destacado: true`, usado por
   `CualEsElTuyo` (RF-13).
-- `obtenerMasPedida(helados)` → helado con `masPedida: true` (como máximo uno), usado
-  por `Pastilla` dentro de `TarjetaSabor` y por `FilaCarta` (RF-19).
+
+**Elimina `obtenerMasPedida`:** el dato ya no es un booleano `masPedida` único, es el
+campo de texto `etq` (string opcional) de cada sabor (ver `06-diseno` §9.3, cierra
+PC-03). `FilaCarta` (RF-19, RF-21) lee `sabor.etq` directo, sin pasar por
+`utils/catalogo.js`.
 
 ### `utils/whatsapp.js`
-- `construirMensajeSabor(helado, opciones = { cantidad: 1 })` → `string`: arma el
-  texto plano con el nombre del sabor, su(s) presentación(es) con precio, la cantidad
-  (por defecto `1`) y la pregunta de cierre sobre la fecha, siguiendo la plantilla
-  literal de `06-diseno` §8.2 (ver `04-srs.md` RF-23). Si el helado tiene más de una
-  presentación y P-15 no se ha resuelto a favor de un precio único, lista todas las
-  presentaciones con su precio.
 - `construirMensajeGenerico()` → `string`: devuelve el texto fijo "Hola, quiero hacer
   un pedido de helado." (RF-24), centralizado en un único lugar del código.
+- `construirMensajeFormulario(datos)` → `string`: arma el texto a partir de los cinco
+  campos del formulario de Contacto — `nombre`, `whatsapp`, `tipoPedido`, `fecha` y
+  `mensaje` (sabores y cantidades en texto libre) — siguiendo el mismo patrón de
+  construcción segura que `construirMensajeGenerico` (RF-33). Un campo vacío se omite
+  o se marca "sin especificar"; no rompe el mensaje. **Reemplaza a
+  `construirMensajeSabor`**, que armaba el texto por sabor y ya no existe: en la
+  Versión final ninguna fila de "La carta" abre `wa.me` directamente (`06-diseno`
+  §8.1, RF-22 y RF-23 retirados en `04-srs.md`).
 - `construirEnlaceWhatsApp(telefono, mensaje)` → `string`: retorna
   `https://wa.me/<telefono>?text=<mensaje codificado con encodeURIComponent>`,
-  limpiando el teléfono de espacios/guiones antes de formar la URL (CA-25.3).
+  limpiando el teléfono de espacios/guiones antes de formar la URL (CA-25.3). La usan
+  tanto `construirMensajeGenerico` como `construirMensajeFormulario`.
 
 Estas funciones separadas (en vez de una sola que hiciera todo) permiten testear el
 formato del mensaje de forma independiente de la construcción del enlace (RNF-44).
@@ -235,24 +254,28 @@ formato del mensaje de forma independiente de la construcción del enlace (RNF-4
 - **Menú — filtro sin resultados**: solo aplica si se recupera el buscador de texto
   retirado (ver nota en §3, `useFiltroCategoria`); con solo el filtro de categoría no
   ocurre, porque todas las categorías tienen al menos un sabor.
-- **Tarjeta — agotado**: `disponible: false` (RF-20). El botón de pedido no es un
-  enlace funcional; muestra "Avísame cuando vuelva" (texto propuesto, P-14) y expone
-  su estado a lectores de pantalla (`aria-disabled` o equivalente).
-- **Tarjeta — sin foto**: aplica el fallback de `06-diseno` §5.6 (foto genérica en escala de
+- **Fila de "La carta" — agotada**: `disponible: false` (RF-20). La fila **sigue siendo
+  un enlace funcional** a `/contacto` (no un botón deshabilitado); cambia el nombre y
+  precio a `--gris` con `line-through`, la foto a escala de grises, y la acción a
+  "Avísame cuando vuelva" (cerrado, P-14), con el `aria-label` compuesto correspondiente.
+- **Fila de "La carta" — sin foto**: aplica el fallback de `06-diseno` §5.6 (foto genérica en escala de
   grises cálida + capa `--rosa` al 12% + nombre del sabor) mientras no existan las
   7 fotos pendientes (RF-18, P-18).
-- **Acordeón "¿Cuál es el tuyo?" — un panel a la vez**: al abrir uno, el que estuviera
-  abierto se cierra (RF-13), gestionado por `useAcordeonUnico`.
+- **Selector "¿Cuál es el tuyo?" — un sabor activo a la vez**: al activar uno, el que
+  estuviera activo pasa a `aria-pressed="false"` (RF-13), gestionado por
+  `useSelectorFavorito`. No es un acordeón: no hay panel que expandir con
+  `aria-expanded`/`aria-controls`.
 - **Bloque de favoritos — vacío**: si ningún sabor tiene `destacado: true` y
-  `disponible: true`, todo el bloque (RF-13 y RF-14) se oculta sin romper el layout.
+  `disponible: true`, todo el bloque (RF-13) se oculta sin romper el layout.
 - **Contacto — mapa ausente**: sección de mapa no se renderiza si `mapaEmbedUrl` es
   `null`/ausente (RF-29).
 
 ## 7. Accesibilidad — diseño de comportamiento
 
-- **Acordeón de favoritos**: cada fila es un `<button aria-expanded aria-controls>`
-  controlando un panel con `id` propio. Operable con `Tab`, `Enter` y `Espacio`; en
-  móvil, disparo por tap (nunca solo `hover`, ver RF-13 y P-01).
+- **Selector de favoritos**: cada sabor es un `<button aria-pressed>` (no
+  `aria-expanded`/`aria-controls`: no hay panel que expandir). Operable con `Tab`,
+  `Enter` y `Espacio`, por tap y también por `hover` (cerrado, RF-13 y P-01); el
+  autoplay nunca mueve el foco del teclado.
 - **Chips de filtro**: `<button aria-pressed>`, nunca enlaces (RF-16).
 - **Breadcrumb**: `<nav aria-label="Ruta">`, con "Inicio" como enlace real a `/`
   (RF-09).
@@ -286,23 +309,25 @@ formato del mensaje de forma independiente de la construcción del enlace (RNF-4
 | `layout/BandaEncabezado` + `ui/Ruta` + `ui/Titular` | RF-09 |
 | `layout/Footer` | RF-10 |
 | `secciones/Hero` | RF-11, RF-12, RF-24 (CTA "Pedir por WhatsApp") |
-| `secciones/CualEsElTuyo` + `secciones/FilaFavorito` | RF-13 |
-| `secciones/BandaSaborDestacado` | RF-14 |
-| `secciones/BandaCircular` | RF-15 |
+| `secciones/CualEsElTuyo` + `hooks/useSelectorFavorito` | RF-13 |
+| — (no se construye) | RF-14, RF-15 (retirados, `06-diseno` §9.2) |
 | `catalogo/FiltroCategorias` + `ui/Chip` | RF-16 |
-| `catalogo/RejillaSabores` + `catalogo/TarjetaSabor` | RF-17 |
-| `catalogo/FotoSabor` | RF-18 |
-| `ui/Pastilla` (dentro de `TarjetaSabor` y `FilaCarta`) | RF-19 |
-| `catalogo/TarjetaSabor` + `ui/Boton` (estado agotado) | RF-20 |
+| — (no se construye) | RF-17 (retirado) |
+| `catalogo/FilaCarta` | RF-18 |
+| `catalogo/FilaCarta` (etiqueta `etq` en texto, sin componente `Pastilla`) | RF-19 |
+| `catalogo/FilaCarta` + `ui/Boton` (estado agotado, enlace siempre activo) | RF-20 |
 | `catalogo/LaCarta` + `catalogo/GrupoCarta` + `catalogo/FilaCarta` | RF-21 |
-| `catalogo/TarjetaSabor` + `utils/whatsapp.js` | RF-22, RF-23, RF-25 |
-| `layout/Header`, `secciones/Hero` + `utils/whatsapp.js` | RF-24 |
-| `paginas/Nosotros` + `secciones/HistoriaNegocio` + `ui/FotoCircular` | RF-26 |
+| — (no se construye) | RF-22, RF-23 (retirados; el embudo es único hacia `/contacto`) |
+| `layout/Header`, `secciones/Hero`, bandas de llamada + `utils/whatsapp.js` | RF-24 |
+| `utils/whatsapp.js` | RF-25 |
+| `paginas/Nosotros` + `secciones/HistoriaNegocio` + `ui/FotoArco` + `ui/Polaroid` | RF-26 |
 | `secciones/CanalWhatsApp` + `ui/IconoWhatsApp` | RF-27 |
-| `secciones/DatosNegocio` + `ui/TarjetaDato` + `hooks/useHorario` | RF-28, RF-29 |
+| `secciones/DatosNegocio` + `secciones/PedidoEnTresPasos` + `ui/TarjetaDato` + `hooks/useHorario` | RF-28 |
+| — (no se construye) | RF-29 (retirado: no hay mapa) |
 | `utils/horario.js` + `hooks/useHorario` | RF-30 (capacidad disponible, no mostrada) |
 | `data/*.json` + `utils/catalogo.js` | RF-31 |
 | — (no se construye) | RF-32 (Won't, pendiente de decisión del usuario — P-16) |
+| `secciones/FormularioContacto` + `utils/whatsapp.js` | RF-33 |
 
 Esta tabla es la referencia de trazabilidad que Frontend y Testing deben usar para
 verificar cobertura completa del SRS. **Lo que se cae de la tabla anterior:**
@@ -312,7 +337,7 @@ se construyen (ver §2 y §7).
 ## 9. Convenciones
 
 - Nombres de componentes, hooks, variables y comentarios en español, descriptivos
-  (ej. `useAcordeonUnico`, no `useSingleAccordion`).
+  (ej. `useSelectorFavorito`, no `useFavoriteSelector`).
 - Un archivo de test por módulo de `/utils`, ubicado espejando la ruta del módulo
   probado (ej. `utils/whatsapp.test.js` o `test/utils/whatsapp.test.js`, según la
   convención de Vitest que fije Frontend al instalarlo — ver `04-srs.md` §7.4, que
@@ -355,3 +380,23 @@ se construyen (ver §2 y §7).
   - El Módulo "botón flotante de WhatsApp" (RF-32) no tiene fila de componente
     porque no se construye en esta versión; la decisión de fondo (P-16) sigue
     pendiente del usuario y se documenta como tal en `04-srs.md`, no se decide aquí.
+- **2026-12-15** — Revisión funcional por decisión del cliente ("el canvas manda",
+  `06-diseno.md` v3.0.0 §9.2, `04-srs.md` v2.2.0). La reescritura de 2026-10-14 asumía
+  una rejilla de tarjetas con pill y un acordeón de favoritos que, al leer el código
+  real del canvas, **no existen**. Cambios:
+  - §1: el árbol pierde `FilaFavorito`, `BandaSaborDestacado`, `BandaCircular`,
+    `RejillaSabores`, `TarjetaSabor`, `FotoSabor` y `ui/Pastilla`; gana
+    `FormularioContacto` y `PedidoEnTresPasos`.
+  - §2.2: el flujo de pedido ya no es "tarjeta → `wa.me` directo"; es "fila de
+    `LaCarta` → `/contacto` → formulario → `wa.me`". El estado agotado deja de ser un
+    elemento no accionable: sigue siendo un enlace, solo cambia el texto.
+  - §3: `useAcordeonUnico` se reemplaza por `useSelectorFavorito` (grupo de
+    `aria-pressed` con autoplay de 4,5 s, no un panel que se expande).
+  - §4: `obtenerMasPedida` desaparece (el dato es el campo de texto `etq`, no un
+    booleano); `utils/whatsapp.js` cambia `construirMensajeSabor` por
+    `construirMensajeFormulario(datos)`.
+  - §6 y §7: los estados de UI y la accesibilidad del "acordeón" pasan a describir el
+    selector de favoritos y la fila agotada de "La carta" (siempre navegable).
+  - §8: la tabla de mapeo se actualiza a RF-01 a RF-33 de `04-srs.md` v2.2.0; RF-14,
+    15, 17, 22 y 23 quedan sin fila de componente (retirados); RF-29 también (sin
+    mapa); se agrega la fila de RF-33.

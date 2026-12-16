@@ -1,5 +1,7 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
+import { BrowserRouter } from 'react-router-dom'
+
 import App from './App.jsx'
 
 // El orden importa: variables.css define los tokens que global.css consume.
@@ -10,6 +12,8 @@ import './styles/global.css'
 // que darian problemas; no se ejecuta en el build de produccion.
 createRoot(document.getElementById('raiz')).render(
   <StrictMode>
-    <App />
+    <BrowserRouter>
+      <App />
+    </BrowserRouter>
   </StrictMode>
 )

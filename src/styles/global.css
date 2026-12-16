@@ -31,29 +31,38 @@ html {
 
 body {
   min-height: 100vh;
-  background-color: var(--color-fondo);
-  color: var(--color-texto);
-  font-family: var(--fuente-cuerpo);
-  font-size: var(--txt-body);
+  background-color: var(--leche);
+  color: var(--vino);
+  font-family: var(--texto);
+  font-size: 17px;
   line-height: 1.6;
-  /* Suavizado de fuentes: las dos familias son geometricas y se ven mejor asi */
+  /* Suavizado de fuentes: Figtree se ve mejor asi (docs/06-diseno.md §3.2) */
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-/* Titulos: familia display y line-height ajustado. Los tamanos los define cada
-   componente con los tokens --txt-*, no se imponen aqui. */
+/* Titulos (§3.1). Young Serif solo existe en peso 400 y sin italica: la
+   jerarquia se hace con tamano y color, NUNCA con font-weight. Los tamanos los
+   define cada componente segun la escala de §3.4, no se imponen aqui. */
 h1,
 h2,
 h3,
 h4,
 h5,
 h6 {
-  font-family: var(--fuente-display);
-  font-weight: 700;
-  line-height: 1.15;
+  font-family: var(--display);
+  font-weight: 400;
+  line-height: 1.08;
   letter-spacing: -0.01em;
   text-wrap: balance;
+  color: var(--vino);
+}
+
+h3,
+h4,
+h5,
+h6 {
+  line-height: 1.2;
 }
 
 p {
@@ -97,13 +106,14 @@ a {
   text-decoration: none;
 }
 
-/* ---------- Foco visible (accesibilidad, RNF-04) ----------
+/* ---------- Foco visible (accesibilidad, RNF-04 / §11.1) ----------
    Anillo de foco unico y consistente en todo el sitio. Se usa :focus-visible
-   para que el mouse no dispare el anillo, pero el teclado si. */
+   para que el mouse no dispare el anillo, pero el teclado si.
+   --fresa sobre --leche da 5,8:1, por encima del 3:1 que exige AA. */
 :focus-visible {
-  outline: 3px solid var(--color-foco);
-  outline-offset: 2px;
-  border-radius: var(--e-1);
+  outline: 2.5px solid var(--fresa);
+  outline-offset: 3px;
+  border-radius: var(--radio-foco);
 }
 
 /* ---------- Preferencia de movimiento reducido (RNF-17) ---------- */
@@ -128,18 +138,19 @@ a {
    solo la usa un componente, va en su .module.css.
    ========================================================================== */
 
-/* Centra el contenido y aplica el margen lateral de pagina.
-   Es la unica forma permitida de limitar el ancho de una seccion. */
+/* Centra el contenido y aplica el margen lateral de pagina. Es el .cont de
+   docs/06-diseno.md §4.5 y la unica forma permitida de limitar el ancho. */
 .contenedor {
   width: 100%;
-  max-width: var(--ancho-max);
+  max-width: var(--ancho);
   margin-inline: auto;
-  padding-inline: var(--margen-pagina);
+  padding-inline: clamp(18px, 4vw, 40px);
 }
 
-/* Separacion vertical estandar entre secciones de la pagina */
+/* Separacion vertical estandar entre secciones (§4.5). El Hero no la usa:
+   tiene su propio ritmo, mas corto arriba y mas largo abajo. */
 .seccion {
-  padding-block: var(--pad-seccion);
+  padding-block: clamp(72px, 9vw, 120px);
 }
 
 /* Visible solo para lectores de pantalla. Necesario para las regiones
@@ -159,18 +170,18 @@ a {
 /* Enlace "saltar al contenido": oculto hasta recibir foco con el teclado */
 .saltar-al-contenido {
   position: absolute;
-  top: var(--e-2);
-  left: var(--e-2);
+  top: 10px;
+  left: 10px;
   z-index: 100;
-  padding: var(--e-3) var(--e-4);
-  background-color: var(--color-superficie);
-  color: var(--color-texto);
-  font-size: var(--txt-meta);
+  padding: 12px 18px;
+  background-color: var(--leche);
+  color: var(--vino);
+  font-size: 15px;
   font-weight: 600;
-  border-radius: var(--radio-input);
-  box-shadow: var(--sombra-2);
+  border-radius: var(--radio-foco);
+  box-shadow: var(--sombra);
   transform: translateY(-200%);
-  transition: transform var(--t-base) var(--ease-salida);
+  transition: transform var(--t-color) var(--ease-entrada);
 }
 
 .saltar-al-contenido:focus-visible {

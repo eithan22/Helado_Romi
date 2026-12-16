@@ -1,0 +1,118 @@
+/* ==========================================================================
+   HERO DE INICIO — docs/06-diseno.md §6.1.1, §4.3 (arco), §4.4 (polaroid),
+   §3.4 (escala). Los botones viven en ui/Boton.jsx (§5.8)
+   Todos los clamp() y px de aqui estan literales en 06-diseno.md. Lo unico
+   derivado son los margenes verticales entre titular, subtitulo y acciones,
+   que el documento no fija.
+   ========================================================================== */
+
+.hero {
+  /* Ritmo propio del hero (§4.5): no usa .seccion */
+  padding-block: clamp(48px, 6vw, 84px) clamp(72px, 8vw, 110px);
+}
+
+.rejilla {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: clamp(40px, 6vw, 88px);
+  align-items: center;
+}
+
+/* ---------- Columna de texto ---------- */
+
+.titular {
+  /* La familia, el peso 400 y el color los pone la regla global de h1-h3 (§3.1) */
+  font-size: clamp(42px, 6.2vw, 80px);
+}
+
+/* Italica de acento (§3.3). Una sola regla: si cambia la tecnica, cambia aqui */
+.it {
+  font-family: var(--italica);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 1.08em;
+  letter-spacing: 0;
+  color: var(--fresa);
+}
+
+.sub {
+  max-width: 520px;
+  margin-top: 20px;
+  font-size: clamp(18px, 1.5vw, 20px);
+  color: var(--gris);
+}
+
+.acciones {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 28px;
+  margin-top: 32px;
+}
+
+/* ---------- Columna de imagen ---------- */
+
+.marco {
+  position: relative;
+  /* Hueco para que la polaroid sobresalga sin recortarse (§6.1.1) */
+  padding: 0 0 60px 60px;
+}
+
+/* Arco = vitrina: redondo completo arriba, --r abajo (§4.3) */
+.arco {
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border-radius: var(--radio-pastilla) var(--radio-pastilla) var(--r) var(--r);
+  /* --rosa es ademas el fondo de respaldo mientras la foto carga (§2.1) */
+  background-color: var(--rosa);
+  box-shadow: var(--sombra-arco);
+}
+
+.arco img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Polaroid del Abuelo Chio (§4.4) */
+.polaroid {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: clamp(150px, 16vw, 196px);
+  padding: 10px 10px 0;
+  background-color: var(--blanco);
+  rotate: -5deg;
+  box-shadow: var(--sombra-polaroid);
+}
+
+.polaroid img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+}
+
+.pie {
+  padding: 8px 2px 10px;
+  font-family: var(--italica);
+  font-style: italic;
+  font-size: 19px;
+  line-height: 1.2;
+  text-align: center;
+  color: var(--fresa);
+}
+
+/* ---------- Breakpoint principal del sistema: 900px (§4.5) ---------- */
+
+@media (max-width: 900px) {
+  .rejilla {
+    grid-template-columns: 1fr;
+  }
+
+  .marco {
+    /* 460px es el mismo tope que el arco de "Como en la casa" (§6.1.4) */
+    max-width: 460px;
+    margin-inline: auto;
+    padding: 0 0 52px 52px;
+  }
+}

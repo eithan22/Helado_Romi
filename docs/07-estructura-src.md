@@ -92,8 +92,8 @@ Tres archivos existentes quedaron **obsoletos de contenido**, no de ubicación:
 
 | Archivo | Qué tiene hoy | Qué necesita |
 |---|---|---|
-| `src/styles/variables.css` | Los tokens de la dirección **«Vitrina de Menta»** (`--color-menta`, `--color-chinola`, `--sabor-*`, radios `--radio-cubeta`…). Dirección muerta | Reemplazo completo por los once tokens de 06-diseno §2.1 (`--vino`, `--rosa`, `--crema`, `--rosa-palido`, `--arena`, `--texto`…) más la escala de 06-diseno §3.4. **Los `--sabor-*` desaparecen: el mosaico de color ya no existe** |
-| `index.html` | Carga Gabarito + Hanken Grotesque; `theme-color: #E8F0E9`; título «Helados Romi» | Young Serif 400 + Figtree 400/500/700 + Fraunces Italic (P-09); `theme-color: #3D1620`; título y OG con el nombre real |
+| `src/styles/variables.css` | Los tokens de la dirección **«Vitrina de Menta»** (`--color-menta`, `--color-chinola`, `--sabor-*`, radios `--radio-cubeta`…). Dirección muerta | Reemplazo completo por los **once tokens reales** de `06-diseno` §2.1, leídos del CSS del canvas (no estimados): `--leche #FFF9F4`, `--rosa #FBE7E9`, `--rosa-2 #F4D2D8`, `--crema #F8EEE2`, `--fresa #B3304C`, `--fresa-osc #8C2139`, `--vino #3E1A24`, `--gris #6B5157`, `--blanco #FFFFFF`, `--linea rgba(62,26,36,.13)`, más `--ancho 1200px`, `--r 18px` y `--sombra`, más la escala de `06-diseno` §3.4. Los nombres viejos de este mismo documento (`--vino-tinta`, `--rosa-hover`, `--rosa-palido`, `--arena`, `--texto-suave`) **no existen** en el diseño real — tabla de equivalencias en `06-diseno` §9.1. **Los `--sabor-*` desaparecen: el mosaico de color ya no existe** |
+| `index.html` | Carga Gabarito + Hanken Grotesque; `theme-color: #E8F0E9`; título «Helados Romi» | Young Serif 400 + Figtree 400/500/600/700 + **Instrument Serif Italic** (`ital@1`, P-09 cerrada — no es Fraunces); `theme-color: #3E1A24` (`--vino` real); título y OG con el nombre real |
 | `src/config.js` | Incluye `CLAVE_PEDIDO` (`localStorage` del carrito) | `CLAVE_PEDIDO` se borra: sin carrito no hay nada que persistir. `UMBRAL_SCROLL_HEADER`, `CATEGORIAS` y `FILTRO_TODOS` siguen siendo válidos |
 
 Y `src/App.module.css` contiene hoy solo los estilos del panel de verificación de Fase 1
@@ -144,53 +144,43 @@ src/
 │   ├── secciones/                    # bloques grandes de una vista concreta
 │   │   ├── Hero.jsx                  # 06-diseno §6.1.4 — dos columnas, foto en arco + Polaroid
 │   │   ├── Hero.module.css
-│   │   ├── CualEsElTuyo.jsx          # 06-diseno §6.1.5 — acordeón «los favoritos de la casa»
-│   │   ├── CualEsElTuyo.module.css
-│   │   ├── FilaFavorito.jsx          # una fila del acordeón: button + panel expandible
-│   │   ├── FilaFavorito.module.css
-│   │   ├── BandaSaborDestacado.jsx   # 06-diseno §6.1.6 — fondo arena + «Ver los 10 sabores →»
-│   │   ├── BandaSaborDestacado.module.css
-│   │   ├── BandaCircular.jsx         # 06-diseno §6.1.7 — círculo grande sobre rosa pálido (P-05)
-│   │   ├── BandaCircular.module.css
+│   │   ├── CualEsElTuyo.jsx          # 06-diseno §6.1.3 — selector «los favoritos de la casa»
+│   │   ├── CualEsElTuyo.module.css   # 5 botones aria-pressed + escena de fotos + autoplay
 │   │   ├── HistoriaNegocio.jsx       # 06-diseno §6.3 — párrafos de negocio.json → historia.texto
 │   │   ├── HistoriaNegocio.module.css
-│   │   ├── CanalWhatsApp.jsx         # 06-diseno §6.4.3 — tarjeta grande con el número
+│   │   ├── CanalWhatsApp.jsx         # 06-diseno §6.4 (vía 1) — tarjeta grande con el número
 │   │   ├── CanalWhatsApp.module.css
-│   │   ├── DatosNegocio.jsx          # horario + ubicación + Instagram (P-08)
-│   │   └── DatosNegocio.module.css
+│   │   ├── DatosNegocio.jsx          # 06-diseno §6.4 (vías 2 a 4) — Instagram, zona, horario
+│   │   ├── DatosNegocio.module.css
+│   │   ├── PedidoEnTresPasos.jsx     # 06-diseno §5.9 — mismos 3 pasos en Inicio y Contacto
+│   │   ├── PedidoEnTresPasos.module.css
+│   │   ├── FormularioContacto.jsx    # 06-diseno §6.4 — 5 campos + «Enviar por WhatsApp»
+│   │   └── FormularioContacto.module.css
 │   │
 │   ├── catalogo/                     # todo lo que sabe qué es un sabor
 │   │   ├── FiltroCategorias.jsx      # 06-diseno §5.4 — grupo de chips con conteos
 │   │   ├── FiltroCategorias.module.css
-│   │   ├── RejillaSabores.jsx        # grid responsive; garantiza altura igual por fila
-│   │   ├── RejillaSabores.module.css
-│   │   ├── TarjetaSabor.jsx          # 06-diseno §5.5 — foto, pill, precio, nombre, botón
-│   │   ├── TarjetaSabor.module.css
-│   │   ├── FotoSabor.jsx             # recorte en arco + fallback de 06-diseno §5.6
-│   │   ├── FotoSabor.module.css
-│   │   ├── LaCarta.jsx               # 06-diseno §6.2.5 — panel con borde y subtítulo
+│   │   ├── LaCarta.jsx               # 06-diseno §5.5, §5.7, §6.2 — único catálogo de Menú
 │   │   ├── LaCarta.module.css
 │   │   ├── GrupoCarta.jsx            # encabezado de categoría + sus filas
 │   │   ├── GrupoCarta.module.css
-│   │   ├── FilaCarta.jsx             # 06-diseno §5.7 — miniatura, nombre, descripción, precio
-│   │   └── FilaCarta.module.css
+│   │   ├── FilaCarta.jsx             # miniatura, nombre, precio, etiqueta, estado agotado;
+│   │   └── FilaCarta.module.css      # enlace a /contacto, con fallback de foto (06-diseno §5.6)
 │   │
 │   └── ui/                           # NO conoce el dominio (restricción del SRS §6)
 │       ├── Boton.jsx                 # polimórfico (button | a); variantes sólido/texto/bloque
 │       ├── Boton.module.css
 │       ├── Chip.jsx                  # pastilla seleccionable con aria-pressed
 │       ├── Chip.module.css
-│       ├── Pastilla.jsx              # etiqueta estática: «La más pedida», «Agotado»
-│       ├── Pastilla.module.css
-│       ├── Feston.jsx                # 06-diseno §4 — ELEMENTO FIRMA; decorativo, aria-hidden
+│       ├── Feston.jsx                # 06-diseno §4 — toldo a rayas + festón; decorativo, aria-hidden
 │       ├── Feston.module.css
 │       ├── Ruta.jsx                  # breadcrumb: <nav aria-label="Ruta">
 │       ├── Ruta.module.css
-│       ├── Titular.jsx               # h1/h2 con la palabra de acento en itálica rosa (P-09)
+│       ├── Titular.jsx               # h1/h2 con la palabra de acento en Instrument Serif Italic fresa (P-09 cerrada)
 │       ├── Titular.module.css
 │       ├── FotoArco.jsx              # <img> con recorte en arco superior + srcset
 │       ├── FotoArco.module.css
-│       ├── FotoCircular.jsx          # <img> en círculo, encuadre centrado
+│       ├── FotoCircular.jsx          # <img> en círculo, encuadre centrado (miniatura de FilaCarta)
 │       ├── FotoCircular.module.css
 │       ├── Polaroid.jsx              # marco blanco + caption en cursiva
 │       ├── Polaroid.module.css
@@ -200,13 +190,13 @@ src/
 │
 ├── hooks/                            # estado con comportamiento, reutilizable
 │   ├── useFiltroCategoria.js         # chip activo + lista filtrada + conteos
-│   ├── useAcordeonUnico.js           # «uno abierto a la vez» (Inicio §6.1.5)
+│   ├── useSelectorFavorito.js        # sabor activo + autoplay 4,5s que se apaga al interactuar (06-diseno §6.1.3)
 │   ├── useHorario.js                 # ¿abierto ahora? para BarraAnuncio y Contacto
 │   └── useHeaderCompacto.js          # UMBRAL_SCROLL_HEADER = 80px (RF-01.3)
 │
 ├── utils/                            # funciones puras, sin React, sin estado
-│   ├── whatsapp.js                   # arma el mensaje y el enlace wa.me (06-diseno §8)
-│   ├── catalogo.js                   # agrupar, contar, destacados, «la más pedida»
+│   ├── whatsapp.js                   # mensaje genérico + mensaje del formulario + enlace wa.me (06-diseno §8)
+│   ├── catalogo.js                   # agrupar, contar, destacados
 │   ├── formato.js                    # «RD$90», «829-598-0857», «10:00 a 20:00»
 │   └── horario.js                    # lógica de abierto/cerrado sobre negocio.json
 │
@@ -215,11 +205,14 @@ src/
     └── global.css                    # reset, tipografía base, .contenedor, .seccion…
 ```
 
-**Totales:** 5 páginas · 32 componentes (6 de layout, 8 de sección, 7 de catálogo, 11 de UI) ·
-4 hooks · 4 utilidades · 2 hojas globales · 2 JSON.
+**Totales:** 5 páginas · 27 componentes (6 de layout, 7 de sección, 4 de catálogo, 10 de UI) ·
+4 hooks · 4 utilidades · 2 hojas globales · 2 JSON. *(Bajó de 32 a 27: se cayeron `FilaFavorito`,
+`BandaSaborDestacado`, `BandaCircular`, `RejillaSabores`, `TarjetaSabor`, `FotoSabor` y `Pastilla`
+— no existen en la Versión final, `06-diseno` §9.2 — y se agregaron `PedidoEnTresPasos` y
+`FormularioContacto`.)*
 
-Treinta y dos componentes para un sitio de cuatro vistas suena a mucho hasta que se mira de
-cerca: ninguno hace dos cosas, y once de ellos son piezas de UI sin dominio que se usan entre
+Veintisiete componentes para un sitio de cuatro vistas suena a mucho hasta que se mira de
+cerca: ninguno hace dos cosas, y diez de ellos son piezas de UI sin dominio que se usan entre
 tres y diez veces cada una.
 
 ### 3.1 Archivos sin `.module.css` hermano, y por qué
@@ -243,8 +236,8 @@ tres y diez veces cada una.
 | §5.2 | Header: logo, marca, nav, botón «Pedir» | `layout/Header.jsx` + `layout/NavPrincipal.jsx` + `ui/Boton.jsx` |
 | §5.3 | Banda de encabezado interior con breadcrumb | `layout/BandaEncabezado.jsx` + `ui/Ruta.jsx` + `ui/Titular.jsx` |
 | §5.4 | Chips de filtro con conteos | `catalogo/FiltroCategorias.jsx` + `ui/Chip.jsx` |
-| §5.5 | Tarjeta de sabor con foto real | `catalogo/TarjetaSabor.jsx` + `catalogo/FotoSabor.jsx` + `ui/Pastilla.jsx` |
-| §5.6 | Fallback para sabores sin foto | `catalogo/FotoSabor.jsx` (toda la lógica en un sitio) |
+| §5.5, §5.7 | Fila de «La carta» con foto real, precio y etiqueta | `catalogo/FilaCarta.jsx` (no hay tarjeta ni pill separadas — retiradas, `06-diseno` §9.2) |
+| §5.6 | Fallback para sabores sin foto | `catalogo/FilaCarta.jsx` (toda la lógica en un sitio) |
 | §5.7 | Fila de «La carta» | `catalogo/FilaCarta.jsx` |
 | §8 | Botón «Pedir este sabor» → `wa.me` | `utils/whatsapp.js` (mensaje) + `ui/Boton.jsx` (`as="a"`) |
 
@@ -252,8 +245,8 @@ tres y diez veces cada una.
 
 | Vista | Composición (de arriba abajo) |
 |---|---|
-| **Inicio** (§6.1) | `Layout` → `Hero` → `CualEsElTuyo` (n× `FilaFavorito`) → `BandaSaborDestacado` → `BandaCircular` |
-| **Menú** (§6.2) | `Layout` → `BandaEncabezado` → `FiltroCategorias` → `RejillaSabores` (n× `TarjetaSabor`) → `LaCarta` (n× `GrupoCarta` → n× `FilaCarta`) |
+| **Inicio** (§6.1) | `Layout` → `Hero` → `CualEsElTuyo` (selector de 5 botones + escena de fotos; el enlace «Ver los 10 sabores →» vive dentro) |
+| **Menú** (§6.2) | `Layout` → `BandaEncabezado` → `FiltroCategorias` → `LaCarta` (n× `GrupoCarta` → n× `FilaCarta`) — único catálogo |
 | **Nosotros** (§6.3) | `Layout` → `BandaEncabezado` → `FotoCircular` → `HistoriaNegocio` |
 | **Contacto** (§6.4) | `Layout` → `BandaEncabezado` → `CanalWhatsApp` → `DatosNegocio` (n× `TarjetaDato`) |
 
@@ -263,12 +256,11 @@ Cosas que 06-diseno deja dichas y que, si no se anotan aquí, se olvidan al prog
 
 | Donde | Nota |
 |---|---|
-| `ui/Titular.jsx` | **Young Serif existe solo en 400 y sin itálica** (06-diseno §3.1). El componente **no debe aceptar un prop de peso**: la jerarquía se hace con tamaño y color. La palabra de acento se pasa como prop aparte (`acento`) y se envuelve en un `<em>` con su propia clase, para que cambiar de la oblicua sintética a Fraunces Italic (P-09) sea editar **una regla CSS**, no treinta JSX |
+| `ui/Titular.jsx` | **Young Serif existe solo en 400 y sin itálica** (06-diseno §3.1). El componente **no debe aceptar un prop de peso**: la jerarquía se hace con tamaño y color. La palabra de acento se pasa como prop aparte (`acento`) y se envuelve en un `<em class="it">` con su propia clase, usando **Instrument Serif Italic** (P-09 cerrada, no Fraunces ni oblicua sintética), para que un futuro cambio de técnica sea editar **una regla CSS**, no treinta JSX |
 | `ui/Titular.jsx` | El rosa sobre rosa pálido da **4.6 : 1**, AA justo (06-diseno §2.3). Solo válido a ≥16px y ≥600. Va comentado en el archivo para que nadie reutilice la combinación en texto chico |
 | `ui/Feston.jsx` | `repeating-radial-gradient` en el fondo, cero peticiones de red. Siempre `aria-hidden="true"` y nunca contenido. La regla de «máximo dos por pantalla» no la puede imponer el componente: va al checklist de revisión de cada vista |
-| `catalogo/RejillaSabores.jsx` | **Todas las tarjetas de una fila terminan a la misma altura** (06-diseno §5.5, era el defecto 6 de 06d). Se resuelve con `display:flex; flex-direction:column` en la tarjeta y `margin-top:auto` en el botón, dentro de un grid de filas iguales |
-| `catalogo/FotoSabor.jsx` | Siete de diez sabores no tienen foto (06-diseno §0.3). Este componente decide entre foto real y fallback. Mientras P-18 siga abierto, es el archivo más probable de cambiar |
-| `secciones/FilaFavorito.jsx` | Acordeón accesible de verdad: `<button aria-expanded>` controlando un panel con `id`, **no un `div` con `onClick`** (06-diseno §6.1.5). En móvil, click; nunca hover |
+| `catalogo/FilaCarta.jsx` | Decide entre foto real y fallback (siete de diez sabores no tienen foto todavía, 06-diseno §0.3; mientras P-18 siga abierto, es el archivo más probable de cambiar) y resuelve el estado agotado (nombre tachado, foto en escala de grises, acción «Avísame cuando vuelva», `06-diseno` §5.5) |
+| `secciones/CualEsElTuyo.jsx` | Selector accesible de verdad: cinco `<button aria-pressed>`, **no un `div` con `onClick`** ni un acordeón con `aria-expanded` (06-diseno §6.1.3). Responde a clic, a `hover` y a teclado; el autoplay nunca mueve el foco |
 | `catalogo/FiltroCategorias.jsx` | Los chips son `<button aria-pressed>`, no enlaces (06-diseno §5.4). Y los conteos se **calculan** desde `helados.json` en `utils/catalogo.js`: escribir «Frutales · 5» a mano es una mentira esperando a pasar |
 | `layout/BarraAnuncio.jsx` | El número debe ser `tel:` o `wa.me` clicable, no texto muerto (06-diseno §5.1) |
 | Todo botón, chip y enlace | 44 × 44 px reales de área táctil (06-diseno §11.6) |
@@ -282,11 +274,11 @@ hay tres componentes que **no se pueden terminar** hasta que `helados.json` camb
 
 | Falta en el dato | Componente bloqueado | Alternativa provisional |
 |---|---|---|
-| Campo explícito de «la más pedida» (hoy la frase está escondida dentro de la descripción de Chinola) | `ui/Pastilla.jsx` dentro de `TarjetaSabor` | Constante temporal en `config.js` con el id del sabor. Fea, pero visible y de una línea — mejor que parsear descripciones |
-| `destacado: true` no coincide con la lista del Inicio (sobra mango, faltan fresa y dulce-de-leche) | `secciones/CualEsElTuyo.jsx` | Leer `destacado` tal cual y aceptar que la lista no es la del canvas hasta que se corrija el JSON |
-| Vocabulario de presentación: el canvas dice «vasito de 8 oz», el JSON dice «Vaso pequeño» | `utils/whatsapp.js`, `FilaCarta`, `TarjetaSabor` | Depende de P-15. Hasta entonces, `formato.js` centraliza el nombre mostrado para que el cambio sea de un archivo |
-| Las rutas de imagen apuntan a `/img/helados/*.svg`, que son placeholders vectoriales | `catalogo/FotoSabor.jsx` | El fallback de 06-diseno §5.6 |
-| Zapote tiene `disponible: false` pero el chip cuenta 10 | `FiltroCategorias`, `TarjetaSabor` | Depende de P-17. Mientras: el conteo incluye a Zapote y la tarjeta muestra estado agotado |
+| Campo de etiqueta (`etq`, texto libre, ya no un booleano `masPedida`) | `catalogo/FilaCarta.jsx` | Leer `etq` tal cual (ya resuelto, `06-diseno` §9.3) — ya no hace falta constante temporal en `config.js` |
+| `destacado: true` no coincide con la lista del Inicio (sobra mango, faltan fresa y dulce-de-leche); falta además `colorFondo` por sabor destacado | `secciones/CualEsElTuyo.jsx` | Leer `destacado` tal cual y aceptar que la lista no es la del canvas hasta que se corrija el JSON |
+| Vocabulario de presentación: el canvas dice «vasito de 8 oz», el JSON dice «Vaso pequeño» | `utils/whatsapp.js`, `catalogo/FilaCarta.jsx` | Depende de P-15. Hasta entonces, `formato.js` centraliza el nombre mostrado para que el cambio sea de un archivo |
+| Las rutas de imagen apuntan a `/img/helados/*.svg`, que son placeholders vectoriales | `catalogo/FilaCarta.jsx` | El fallback de 06-diseno §5.6 |
+| Zapote tiene `disponible: false` pero el chip cuenta 10 | `FiltroCategorias`, `catalogo/FilaCarta.jsx` | Resuelto (P-17 cerrada, `06-diseno` §10.1): el conteo incluye a Zapote y la fila muestra estado agotado |
 
 ---
 
@@ -366,10 +358,10 @@ Deuda técnica.
 | Fase | Qué entra | Se puede empezar… |
 |---|---|---|
 | **2. Fundaciones** | `variables.css` con los tokens de 06-diseno, fuentes en `index.html`, `config.js` limpio, enrutado y `Layout`, borrado del andamiaje de Fase 1 | **Ya**, salvo F-01 (enrutado) |
-| **3. Sistema base** | Todo `ui/`, cada componente con sus estados (reposo, hover, foco visible, activo, deshabilitado) | Tras Fase 2. `Titular.jsx` queda provisional hasta P-09 |
+| **3. Sistema base** | Todo `ui/`, cada componente con sus estados (reposo, hover, foco visible, activo, deshabilitado) | Tras Fase 2. `Titular.jsx` usa Instrument Serif Italic (P-09 cerrada) |
 | **4. Marco** | `BarraAnuncio`, `Header`, `NavPrincipal`, `BandaEncabezado`, `Footer` | Tras Fase 3. Nav móvil provisional hasta P-11; `Footer` vacío hasta P-12 |
 | **5. Catálogo** | `utils/catalogo.js`, `whatsapp.js`, `useFiltroCategoria`, y toda la carpeta `catalogo/` → vista **Menú** | **Bloqueada por P-15 y P-18** para darse por terminada. Se puede construir con el fallback y una presentación |
-| **6. Inicio** | `Hero`, `CualEsElTuyo`, `BandaSaborDestacado`, `BandaCircular` | Tras Fase 5. P-01 solo afecta al disparador del acordeón, no a su estructura |
+| **6. Inicio** | `Hero`, `CualEsElTuyo` | Tras Fase 5. P-01 cerrada (hover + clic + autoplay); `BandaSaborDestacado` y `BandaCircular` no se construyen (`06-diseno` §9.2) |
 | **7. Nosotros y Contacto** | `HistoriaNegocio`, `CanalWhatsApp`, `DatosNegocio` | Tras Fase 4. P-07 y P-08 afectan contenido, no estructura |
 | **8. Calidad élite** | Auditoría WCAG AA, Core Web Vitals, `ErrorBoundary`, `rel="noopener"` en los `wa.me`, metadatos por vista | Al final |
 | **9. Cobertura** | Repaso de cada RF del SRS contra lo construido, documentando los que 06-diseno anuló | Al final |
@@ -391,8 +383,8 @@ se decidieron el 2026-10-15; quedan fijas como columna "Decisión". El resto sig
 | **F-01** | ¿Se aprueba `react-router-dom`? | **Sí.** El árbol queda como está: existen `paginas/`, `NoEncontrada.jsx` y `ui/Ruta.jsx` |
 | **P-04** | ¿Las tarjetas y «La carta» son lo mismo repetido? | **Son complementarias.** Se quedan ambas: `LaCarta.jsx`, `GrupoCarta.jsx` y `FilaCarta.jsx` no se tocan |
 | **P-04b** | «Toca un sabor para verlo de cerca» promete un detalle que no existe | **Se cambia el texto**, cero archivos nuevos. No nace `catalogo/DetalleSabor.jsx` ni `ui/Modal.jsx` |
-| **P-09** | Itálica de los titulares | **B — Fraunces Italic.** Una familia más en `index.html` y en `variables.css`; una clase `.acento` en `Titular.module.css`. No toca el JSX |
-| **P-15** | ¿Precio único o tres presentaciones? | **Único.** `TarjetaSabor` y `FilaCarta` muestran un solo precio; no nace `ui/SelectorPresentacion.jsx`, no hay estado nuevo |
+| **P-09** | Itálica de los titulares | **Cerrada — Instrument Serif Italic** (no Fraunces, no oblicua sintética; corregido el 2026-12-15 contra el CSS real del canvas). Una familia más en `index.html` y en `variables.css`; una clase `.acento`/`em.it` en `Titular.module.css`. No toca el JSX |
+| **P-15** | ¿Precio único o tres presentaciones? | **Único.** `catalogo/FilaCarta.jsx` muestra un solo precio; no nace `ui/SelectorPresentacion.jsx`, no hay estado nuevo |
 
 Lo que sigue abierto, sin estructura bloqueada mientras tanto:
 
@@ -400,8 +392,8 @@ Lo que sigue abierto, sin estructura bloqueada mientras tanto:
 |---|---|---|---|
 | **P-16** | ¿Botón flotante de WhatsApp? | **No se construye** (el «Pedir» del header ya está siempre visible) | **Sí:** nace `layout/BotonFlotanteWhatsApp.jsx`. **No:** cero archivos, y hay que anular el Módulo 08 del SRS |
 | **P-11** | Nav en móvil | Dentro de `NavPrincipal.jsx`, con un botón de menú | **Hamburguesa:** se queda ahí. **Barra inferior fija:** probablemente se parte en `layout/NavInferior.jsx` |
-| **P-18** | Las 7 fotos que faltan | `FotoSabor.jsx` con un placeholder simple mientras llegan | El usuario las va a conseguir — ver 06-diseno §0.3. Cuando lleguen, se decide si queda un fallback permanente para sabores sin foto futuros |
-| **P-17** | ¿Zapote sigue agotado? | `TarjetaSabor` admite estado agotado (`ui/Pastilla` + botón no accionable) | Afecta copy y conteo, no estructura |
+| **P-18** | Las 7 fotos que faltan | `catalogo/FilaCarta.jsx` con un placeholder simple mientras llegan | El usuario las va a conseguir — ver 06-diseno §0.3. Cuando lleguen, se decide si queda un fallback permanente para sabores sin foto futuros |
+| ~~P-17~~ | ¿Zapote sigue agotado? | `catalogo/FilaCarta.jsx` admite estado agotado (etiqueta en itálica + acción «Avísame cuando vuelva», sin componente `Pastilla`) | **Cerrada:** sí sigue agotado; el chip cuenta el catálogo, no la disponibilidad (`06-diseno` §10.1) |
 | **P-12 / P-05 / P-06 / P-07 / P-08** | Contenido del footer, de los círculos, de la historia y de Contacto | Componentes creados, alimentados desde `negocio.json` | Solo cambia contenido y props |
 
 ---
@@ -441,11 +433,11 @@ quede trazable:
 | `ui/Titular.jsx` | §3.3 — titular con palabra de acento en itálica rosa |
 | `ui/Polaroid.jsx` | §6.1.4 — la Polaroid del Abuelo sobre la foto del hero |
 | `ui/FotoArco.jsx`, `ui/FotoCircular.jsx` | §5.5, §6.1.7, §6.3 — los dos recortes del sistema |
-| `secciones/CualEsElTuyo.jsx` + `FilaFavorito.jsx` | §6.1.5 — el acordeón de favoritos |
-| `secciones/BandaSaborDestacado.jsx` | §6.1.6 — banda arena con «Ver los 10 sabores →» |
-| `secciones/BandaCircular.jsx` | §6.1.7 |
+| `secciones/CualEsElTuyo.jsx` | §6.1.3 — el selector de favoritos (5 botones `aria-pressed` + escena de fotos + autoplay; el enlace «Ver los 10 sabores →» vive dentro, no en una banda aparte) |
+| `secciones/FormularioContacto.jsx` | §6.4, §8.1, §8.2 — los 5 campos y «Enviar por WhatsApp» |
+| `secciones/PedidoEnTresPasos.jsx` | §5.9 — los 3 pasos, compartidos por Inicio y Contacto |
 | `catalogo/LaCarta.jsx` + `GrupoCarta.jsx` + `FilaCarta.jsx` | §5.7 y §6.2.5 — la carta agrupada por categoría |
-| `catalogo/FotoSabor.jsx` | §5.5 y §5.6 — foto real con fallback |
+| `catalogo/FilaCarta.jsx` | §5.5, §5.6 y §5.7 — fila única con foto real, fallback y estado agotado (reemplaza a `RejillaSabores`, `TarjetaSabor`, `FotoSabor` y `ui/Pastilla`, que no existen en la Versión final) |
 | `ui/TarjetaDato.jsx` | §6.4 — patrón de tarjeta de Contacto (WhatsApp, horario, ubicación) |
 | `paginas/` (5 archivos) | §6 — cuatro vistas con breadcrumb, más el 404 |
 
@@ -464,6 +456,14 @@ romperse — y traslada toda la conversación al canal donde el negocio realment
   verdad del diseño: `06-diseno.md`. Pendiente: aprobación de F-01 (enrutado) y las
   cinco preguntas bloqueantes de 06-diseno §10 antes de dar por cerradas las fases 5 y 6.
 - **2026-10-15** — F-01 y las cinco bloqueantes de §10 quedan decididas (ver tabla en §8): se
-  autoriza `react-router-dom`, precio único, Fraunces Italic, «La carta» se queda y se le cambia
+  autoriza `react-router-dom`, precio único, itálica de acento (corregida el 2026-12-15 a Instrument Serif Italic), «La carta» se queda y se le cambia
   el texto. La Fase 5 (Catálogo) sigue bloqueada solo por el trabajo pendiente de conseguir las
   7 fotos de sabor (P-18), no por ninguna decisión.
+- **2026-12-15** — Alineación con `06-diseno.md` v3.0.0 y `04-srs.md` v2.2.0 (decisión del
+  cliente: "el canvas manda"). Se aplica la tabla de migración de tokens de `06-diseno` §9.1 y se
+  corrige la itálica de acento a **Instrument Serif Italic** (no Fraunces). Se quitan del árbol
+  `FilaFavorito.jsx`, `BandaSaborDestacado.jsx`, `BandaCircular.jsx`, `RejillaSabores.jsx`,
+  `TarjetaSabor.jsx`, `FotoSabor.jsx` y `ui/Pastilla.jsx` (no existen en la Versión final, §9.2);
+  se agregan `secciones/FormularioContacto.jsx`, `secciones/PedidoEnTresPasos.jsx` y el hook
+  `useSelectorFavorito.js` (reemplaza a `useAcordeonUnico.js`). El total de componentes baja de
+  32 a 27.

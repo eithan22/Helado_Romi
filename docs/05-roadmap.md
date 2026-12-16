@@ -2,8 +2,8 @@
 
 **Proyecto:** La Receta del Abuelo — Helados artesanales, Santo Domingo
 **Fecha:** 2026-10-02
-**Última actualización:** 2026-10-14 (ver changelog al final)
-**Depende de:** `04-srs.md` v2.0.0 (pendiente de aprobación)
+**Última actualización:** 2026-12-15 (ver changelog al final)
+**Depende de:** `04-srs.md` v2.2.0 (pendiente de aprobación)
 
 > Este roadmap organiza la construcción en fases secuenciales con criterio de
 > "terminado" verificable. No son fechas fijas de calendario, sino un orden de
@@ -21,16 +21,23 @@
 ## Fase 1 — Fundaciones del proyecto
 - Inicializar proyecto Vite + React 18 (JavaScript). *(Ya hecho, ver `04-srs.md` §7.4.)*
 - Configurar ESLint. *(Ya hecho.)*
-- Configurar `variables.css` con los tokens de **la Versión final** (`06-diseno.md`
-  §2.1): `--vino`, `--vino-tinta`, `--rosa`, `--rosa-hover`, `--crema`, `--rosa-palido`,
-  `--arena`, `--texto`, `--texto-suave`, `--blanco`, `--linea`. *(Reemplaza por completo
-  los tokens de la dirección descartada "Vitrina de Menta" que hoy sigue en el archivo.)*
+- Configurar `variables.css` con los once tokens reales de **la Versión final**
+  (`06-diseno.md` §2.1): `--leche` `#FFF9F4`, `--rosa` `#FBE7E9`, `--rosa-2` `#F4D2D8`,
+  `--crema` `#F8EEE2`, `--fresa` `#B3304C`, `--fresa-osc` `#8C2139`, `--vino` `#3E1A24`,
+  `--gris` `#6B5157`, `--blanco` `#FFFFFF`, `--linea` `rgba(62,26,36,.13)` y
+  `--ancho` `1200px`, más `--r` `18px` y `--sombra` (`06-diseno` §4.5). *(Reemplaza por
+  completo los tokens de la dirección descartada "Vitrina de Menta" que hoy sigue en el
+  archivo. Los nombres que usaban las versiones anteriores de este roadmap y del SRS
+  — `--vino-tinta`, `--rosa-hover`, `--rosa-palido`, `--arena`, `--texto-suave` — **no
+  existen en el diseño real**; la tabla de equivalencias está en `06-diseno` §9.1.)*
 - Crear estructura de carpetas: `paginas/`, `components/{layout,secciones,catalogo,ui}`,
   `hooks/`, `utils/`, `data/`. **No se crean `components/pedido/` ni `context/`**: sin
   carrito no hay estado que compartir (ver `07-estructura-src.md` §1.1 y §9.1).
-- Cargar fuentes: **Young Serif** (display) y **Figtree** (texto/UI, pesos 400/500/700),
-  más **Fraunces Italic** si se resuelve P-09 a favor de la opción B. *(Reemplaza Gabarito
-  y Hanken Grotesque, que hoy carga `index.html`.)*
+- Cargar fuentes: **Young Serif** (display), **Figtree** (texto/UI, pesos 400/500/600/700)
+  e **Instrument Serif Italic** (palabra de acento de los titulares; P-09 resuelto así, no
+  con Fraunces). Un solo `<link>` de Google Fonts con `preconnect` y `display=swap`, tal
+  como está en `06-diseno` §3. *(Reemplaza Gabarito y Hanken Grotesque, que hoy carga
+  `index.html`.)*
 - Decisión de arquitectura pendiente del usuario, **F-01**: aprobar `react-router-dom`
   como dependencia nueva (ver Fase 3). Mientras no se apruebe, esta fase no puede darse
   por completamente cerrada.
@@ -76,11 +83,12 @@ reales (compartibles, con botón "atrás" funcional), y el enlace `wa.me` se gen
 correctamente en pruebas aisladas, sin UI de catálogo todavía.
 
 ## Fase 4 — Componentes `/ui` (agnósticos de dominio)
-- `Boton` (polimórfico `button`/`a`), `Chip` (con `aria-pressed`), `Pastilla`
-  ("La más pedida", "Agotado"), `Feston` (elemento firma, `aria-hidden`), `Ruta`
-  (breadcrumb, `nav aria-label="Ruta"`), `Titular` (h1/h2 con palabra de acento),
-  `FotoArco`, `FotoCircular`, `Polaroid`, `TarjetaDato`, `IconoWhatsApp` (SVG propio;
-  `lucide-react` no trae íconos de marca).
+- `Boton` (polimórfico `button`/`a`), `Chip` (con `aria-pressed`), `Feston` (toldo +
+  festón, elemento firma, `aria-hidden`), `Ruta` (breadcrumb, `nav aria-label="Ruta"`),
+  `Titular` (h1/h2 con palabra de acento), `FotoArco`, `FotoCircular`, `Polaroid`,
+  `TarjetaDato`, `IconoWhatsApp` (SVG propio; `lucide-react` no trae íconos de marca).
+  **Sin `Pastilla`:** la etiqueta de "La carta" (RF-19) es texto en itálica dentro de
+  la fila, no un componente de pill superpuesto.
 - Accesibilidad base de cada uno: foco visible, estados reposo/hover/foco/activo/
   deshabilitado documentados.
 
@@ -93,7 +101,7 @@ resuelva P-09 (itálica de los titulares).
   clicable).
 - `Header` + `NavPrincipal`, con el botón "Pedir" siempre visible (RF-04) y el nav
   colapsable en móvil (provisional hasta P-11).
-- `BandaEncabezado` (banda rosa pálido con breadcrumb + `h1` + línea de apoyo) para
+- `BandaEncabezado` (banda `--rosa` con breadcrumb + `h1` + línea de apoyo) para
   Menú, Nosotros y Contacto.
 - `Footer` (provisional hasta P-12).
 
@@ -101,56 +109,71 @@ resuelva P-09 (itálica de los titulares).
 festón visible, footer), y el breadcrumb de las tres vistas interiores es navegable
 de verdad.
 
-## Fase 6 — Catálogo y pedido directo por WhatsApp (RF-13, 14, 16 a 23)
+## Fase 6 — Catálogo (La carta) y pedido por el formulario de Contacto (RF-13, 16, 18, 20, 21, 24, 25, 33)
 
 > La Fase 6 original ("Panel de pedido") implementaba el drawer/hoja inferior, la
 > edición de cantidades y subtotales, el envío del pedido completo y el "vaciar con
-> confirmación". **Queda sin objeto** por la misma razón que la Fase 3. Se reemplaza
-> por esta fase, que cubre tanto el flujo de pedido por sabor como el catálogo que lo
-> rodea (porque en la Versión final ambos nacen juntos: la tarjeta de sabor *es* el
-> punto de pedido).
+> confirmación". **Queda sin objeto**, igual que la Fase 3. La reescritura de
+> 2026-10-14 la reemplazó por una rejilla de tarjetas + acordeón de favoritos que,
+> tras leer el código real del canvas (`06-diseno.md` v3.0.0 §9.2), **tampoco existe
+> en la Versión final**. Esta versión de la fase cubre los componentes reales: el
+> único catálogo es "La carta" con filas, y el único disparador de favoritos es un
+> selector con `aria-pressed`, no un acordeón.
 
 - `FiltroCategorias` + `Chip`, con conteos calculados desde `helados.json`
   (`Todos · 10`, `Frutales · 5`, `Cremosos · 3`, `Especiales · 2`).
-- `RejillaSabores` + `TarjetaSabor` + `FotoSabor` (foto real con recorte en arco y
-  fallback de `06-diseno` §5.6 mientras falten las 7 fotos pendientes — P-18).
-- `Pastilla` "La más pedida" sobre la tarjeta que corresponda, derivada del campo
-  `masPedida` de la Fase 2 (no de texto parseado de la descripción).
-- Botón "Pedir este sabor" en cada tarjeta, conectado a `utils/whatsapp.js`
-  (Fase 3). Estado agotado: botón no accionable con el texto "Avísame cuando
-  vuelva" (propuesto, pendiente de confirmar — P-14).
-- `LaCarta` + `GrupoCarta` + `FilaCarta`: listado agrupado por categoría, debajo de
-  la grilla de tarjetas.
-- `CualEsElTuyo` + `FilaFavorito` con `useAcordeonUnico`: acordeón de favoritos del
-  Inicio, con interacción por click/tap (mecanismo exacto en escritorio pendiente —
-  P-01) y `aria-expanded`/`aria-controls` reales.
-- `BandaSaborDestacado`: banda con el sabor destacado y el enlace "Ver los 10
-  sabores →" hacia `/menu`.
+- `LaCarta` + `GrupoCarta` + `FilaCarta`: el **único** catálogo de Menú. Filas
+  agrupadas por categoría (Frutales → Cremosos → Especiales), cada una con
+  miniatura circular (foto real con fallback de `06-diseno` §5.6 mientras falten
+  las 7 fotos pendientes — P-18), nombre, precio, etiqueta en itálica fresa cuando
+  corresponde (campo `etq` de la Fase 2, no un booleano `masPedida`), y estado
+  agotado (nombre y precio en gris, `line-through`, foto en escala de grises y la
+  acción cambiada a "Avísame cuando vuelva" — P-14 y P-17 cerradas). Cada fila es
+  un **enlace a `/contacto`**, nunca abre `wa.me` directamente.
+- `CualEsElTuyo`: el selector interactivo "¿Cuál es el tuyo?" del Inicio. Cinco
+  botones `<button aria-pressed>` (no un acordeón con `aria-expanded`/
+  `aria-controls`), una escena de fotos apiladas que cambia según el botón activo,
+  autoplay cada 4,5 s que se detiene al primer clic o `hover` y nunca mueve el foco
+  (hook `useSelectorFavorito`, reemplaza a `useAcordeonUnico`). El enlace "Ver los
+  10 sabores →" vive dentro de este componente, no en una banda aparte.
+- `utils/whatsapp.js`: adaptar `construirMensajeGenerico()` para el botón "Pedir"
+  del header y las bandas de llamada (RF-24, Fase 3), y agregar
+  `construirMensajeFormulario(datos)` para el formulario de Contacto (ver Fase 7).
 
 **Criterio de terminado:** el caso de uso CU-01 de `04-srs.md` ("Pedir un sabor")
-funciona de punta a punta — desde cualquier tarjeta disponible se abre WhatsApp con
-el mensaje correcto —, el acordeón del Inicio es accesible, y "La carta" refleja el
-mismo dato que las tarjetas. Bloqueada para darse por **completamente** terminada
-mientras sigan abiertas P-15 (presentaciones) y P-18 (fotos faltantes); se puede
-construir con el fallback de imagen y una sola presentación mientras tanto.
+funciona de punta a punta — desde cualquier fila de "La carta" se navega a Contacto
+y desde ahí se abre WhatsApp con el mensaje correcto —, el selector de favoritos del
+Inicio es accesible por clic, `hover` y teclado, y "La carta" refleja el mismo dato
+que el selector. Bloqueada para darse por **completamente** terminada mientras siga
+abierto P-18 (fotos faltantes); se puede construir con el fallback de imagen
+mientras tanto.
 
-## Fase 7 — Secciones restantes (RF-11, 12, 15, 26 a 30)
+## Fase 7 — Secciones restantes y formulario de Contacto (RF-11, 12, 26 a 28, 33)
 - `Hero` (Inicio): dos columnas, `h1` con palabra de acento, dos CTA ("Ver el menú"
   hacia `/menu` y "Pedir por WhatsApp" con mensaje genérico), foto de producto en
   arco y la Polaroid del Abuelo Chío.
-- `BandaCircular` (Inicio): foto circular de cierre (contenido pendiente — P-05).
-- `HistoriaNegocio` (Nosotros): imagen circular + párrafos de
-  `negocio.json → historia.texto`.
-- `CanalWhatsApp` + `DatosNegocio` (Contacto): tarjeta de WhatsApp, horario semanal
-  resaltando el día actual, ubicación, zona de entrega, mapa opcional (lazy) e
-  Instagram.
+- `HistoriaNegocio` (Nosotros): foto en arco del Abuelo Chío + Polaroid superpuesta
+  (no una imagen circular) y los tres párrafos literales de `06-diseno` §6.3.
+- `CanalWhatsApp` + `DatosNegocio` + `PedidoEnTresPasos` (Contacto): las cuatro
+  vías reales (WhatsApp, Instagram, zona de entrega, horario para pedidos) y la
+  sección "Tu pedido en tres pasos" con los mismos pasos numerados que Inicio.
+  **Sin mapa** (decisión cerrada, `06-diseno` §10.1).
+- `FormularioContacto`: cinco campos (nombre, WhatsApp, tipo de pedido, fecha,
+  sabores y cantidades en texto libre) con `<label for>` reales. El botón "Enviar
+  por WhatsApp" es `type="button"` (sin backend ni envío real) y llama a
+  `construirMensajeFormulario(datos)` + `construirEnlaceWhatsApp(...)` de
+  `utils/whatsapp.js` para abrir `wa.me` con el mensaje armado a partir de los
+  cinco datos (P-23 resuelta: decisión directa del cliente).
 
-**Criterio de terminado:** Inicio, Nosotros y Contacto están completos salvo por el
-contenido que depende de preguntas abiertas no bloqueantes (P-05 a P-08, P-12).
+**Criterio de terminado:** Inicio, Nosotros y Contacto están completos, incluido el
+formulario funcionando de punta a punta (CU-01), salvo por el contenido que depende
+de preguntas abiertas no bloqueantes (P-13, P-18).
 
 ## Fase 8 — Accesibilidad, SEO y rendimiento
-- Auditoría de contraste AA sobre los tokens ya definidos (atención especial a rosa
-  sobre rosa pálido, 4,6∶1 — ver `06-diseno` §2.3).
+- Auditoría de contraste AA sobre los tokens ya definidos (ver `06-diseno` §2.3: todas
+  las combinaciones de texto pasan; los dos puntos a corregir son el **borde de los campos
+  de formulario y de los chips** —`--rosa-2` sobre `--leche`, 1,3∶1, por debajo del 3∶1 de
+  WCAG 1.4.11— y el color de `::placeholder` —3,3∶1—, ver `06-diseno` §11.2).
 - `aria-expanded`/`aria-controls` en el acordeón, `aria-pressed` en los chips,
   `aria-current="page"` en el enlace de nav activo, navegación completa por teclado.
 - Todo enlace `target="_blank"` hacia `wa.me` lleva `rel="noopener noreferrer"`.
@@ -233,3 +256,24 @@ la construcción del mensaje y el enlace de WhatsApp.
     carta").
   - No se agregaron fechas ni estimaciones de calendario nuevas: el roadmap original
     no las tenía: se ajustó alcance y contenido de fase, no duración.
+- **2026-12-15** — Alineación de tokens con el diseño real. Tras extraer los cuatro
+  archivos HTML+CSS de la ★ Versión final del canvas, se reescribió `06-diseno.md` v3.0.0
+  con los tokens exactos. En este roadmap se corrigieron **solo nombres y valores de
+  token y de fuente** (Fase 1, Fase 5 y Fase 8): no cambia el alcance ni el orden de
+  ninguna fase. Los nombres viejos (`--vino-tinta`, `--rosa-hover`, `--rosa-palido`,
+  `--arena`, `--texto-suave`) nunca existieron en el diseño; P-09 se cierra con
+  Instrument Serif Italic y P-19/P-20/P-21 quedan sin objeto.
+- **2026-12-15** — Revisión funcional (decisión del cliente: "el canvas manda", sobre
+  `06-diseno.md` v3.0.0 §9.2 y `04-srs.md` v2.2.0). La Fase 6 y la Fase 7 quedaban
+  describiendo componentes que no existen en la Versión final: `RejillaSabores`,
+  `TarjetaSabor`, `FotoSabor`, `Pastilla` ("La más pedida"), el botón "Pedir este sabor"
+  por tarjeta, `CualEsElTuyo` + `FilaFavorito` como acordeón, `useAcordeonUnico` y
+  `BandaSaborDestacado`. Se reemplazan por los componentes reales: **Fase 6** pasa a
+  construir `LaCarta` + `GrupoCarta` + `FilaCarta` (único catálogo, con estado agotado y
+  enlace a `/contacto`, nunca a `wa.me`) y el selector `CualEsElTuyo` con
+  `aria-pressed` + escena de fotos + autoplay (`useSelectorFavorito`); **Fase 7** agrega
+  el formulario de Contacto (`FormularioContacto`) con su lógica de armado de mensaje
+  (`construirMensajeFormulario`), y ajusta `HistoriaNegocio` (arco + Polaroid, no círculo)
+  y el bloque de Contacto a las cuatro vías reales + "Tu pedido en tres pasos", sin mapa.
+  Fase 4 deja de listar `Pastilla` (la etiqueta de "La carta" es texto, no una pill
+  superpuesta). No cambia el orden ni la numeración de las fases, solo su contenido.

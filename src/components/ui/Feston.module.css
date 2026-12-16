@@ -1,0 +1,24 @@
+/* ==========================================================================
+   FESTÓN — docs/06-diseno.md §4.2
+   El margen negativo es lo que evita la costura de 1px entre los dos fondos.
+   El -webkit-mask es para Safari anterior a 15.4; sin el, el festón se ve como
+   una banda recta de 22px, que degrada sin romper el layout.
+   ========================================================================== */
+
+.feston {
+  height: 22px;
+  background-color: var(--c, var(--rosa));
+  -webkit-mask: radial-gradient(circle at 50% 100%, #000 21px, transparent 22px) 0 0 / 44px
+    22px repeat-x;
+  mask: radial-gradient(circle at 50% 100%, #000 21px, transparent 22px) 0 0 / 44px 22px
+    repeat-x;
+  margin-bottom: -1px;
+}
+
+.abajo {
+  -webkit-mask: radial-gradient(circle at 50% 0, #000 21px, transparent 22px) 0 0 / 44px 22px
+    repeat-x;
+  mask: radial-gradient(circle at 50% 0, #000 21px, transparent 22px) 0 0 / 44px 22px repeat-x;
+  margin-top: -1px;
+  margin-bottom: 0;
+}

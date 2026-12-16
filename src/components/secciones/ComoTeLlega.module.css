@@ -1,0 +1,63 @@
+/* ==========================================================================
+   "DEL CONGELADOR DE CASA A TUS MANOS" — docs/06-diseno.md §6.1.5 y §5.9
+   ========================================================================== */
+
+.cabecera {
+  max-width: 660px;
+  margin-inline: auto;
+  text-align: center;
+}
+
+.titulo {
+  font-size: clamp(32px, 4.2vw, 52px);
+}
+
+.it {
+  font-family: var(--italica);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 1.08em;
+  letter-spacing: 0;
+  color: var(--fresa);
+}
+
+.apoyo {
+  margin-top: 16px;
+  font-size: clamp(17px, 1.4vw, 19px);
+  color: var(--gris);
+}
+
+/* Pasos numerados (§5.9) */
+
+.pasos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+  gap: 40px;
+  margin-top: clamp(48px, 6vw, 72px);
+}
+
+.numero {
+  display: grid;
+  place-items: center;
+  width: 58px;
+  height: 58px;
+  border-radius: var(--radio-pastilla);
+  background-color: var(--leche);
+  /* Borde interior por inset, no border: no desplaza el contenido (§5.9) */
+  box-shadow: inset 0 0 0 1.5px var(--fresa);
+  font-family: var(--italica);
+  font-style: italic;
+  font-size: 28px;
+  line-height: 1;
+  color: var(--fresa);
+}
+
+.pasoTitulo {
+  margin-top: 20px;
+  font-size: clamp(22px, 2vw, 26px);
+}
+
+.pasoTexto {
+  margin-top: 8px;
+  color: var(--gris);
+}

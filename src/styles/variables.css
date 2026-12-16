@@ -1,135 +1,70 @@
 /* ==========================================================================
-   VARIABLES.CSS — Tokens de la direccion visual aprobada "Vitrina de Menta"
+   VARIABLES.CSS — Tokens de la "★ Versión final" (docs/06-diseno.md v3.0.0)
    --------------------------------------------------------------------------
    CONTRATO VISUAL. Ningun componente debe usar valores de color, espaciado,
    radio, sombra o tipografia fuera de este archivo. Si un valor hace falta,
-   se agrega aqui primero y se avisa a Diseno — nunca se escribe suelto en un
-   .module.css.
+   se agrega aqui primero y se avisa a Diseno. Fuente de verdad: 06-diseno.md.
    ========================================================================== */
 
 :root {
-  /* ---------- Base y superficies ----------
-     'vitrina' es el fondo oscuro tipo escaparate de heladeria; se usa para
-     bloques invertidos (hero, footer), no como fondo general. */
-  --color-fondo: #e8f0e9;
-  --color-superficie: #ffffff;
-  --color-superficie-2: #f2f7f3;
-  --color-borde: #d3e0d6;
-  --color-borde-fuerte: #b6c9ba;
-  --color-vitrina: #26191c;
-  --color-vitrina-2: #3a292c;
-  --color-borde-vitrina: #4e3a3d;
+  /* ---------- Color (los once reales, §2.1) ---------- */
+  --leche: #fff9f4; /* fondo base de todo el sitio */
+  --rosa: #fbe7e9; /* fondo alterno suave */
+  --rosa-2: #f4d2d8; /* bordes y detalles, nunca relleno */
+  --crema: #f8eee2; /* fondo calido de seccion */
+  --fresa: #b3304c; /* acento: botones, precios, italica, foco */
+  --fresa-osc: #8c2139; /* hover de --fresa */
+  --vino: #3e1a24; /* texto por defecto, barra de aviso, pie, cinta */
+  --gris: #6b5157; /* texto secundario */
+  --blanco: #ffffff;
+  --linea: rgba(62, 26, 36, 0.13);
+  --ancho: 1200px;
 
-  /* ---------- Texto ----------
-     Los sufijos '-inv' son para texto sobre superficies oscuras (vitrina). */
-  --color-texto: #26191c;
-  --color-texto-suave: #5a4a4d;
-  --color-texto-tenue: #7a6a6d;
-  --color-texto-inv: #fbf3ea;
-  --color-texto-inv-suave: #cdb9b6;
+  /* ---------- Color: literales del canvas, tokenizados (§2.4) ---------- */
+  --rosa-aviso: #f6dce1;
+  --rosa-pie: #e9cfd5;
+  --rosa-sobre-fresa: #ffd9df;
+  --texto-sobre-fresa: rgba(255, 255, 255, 0.88); /* §5.11, parrafo de la banda, 5,1:1 */
+  --rosa-sobre-vino: #ffb9c6;
+  --rosa-hover-fila: #fff3f5;
+  --gris-placeholder: #9c8489; /* ver P-25: no pasa 4.5:1, pendiente decision */
 
-  /* ---------- Acentos de marca ----------
-     AVISO DE CONTRASTE (RNF-01), pendiente de resolver con Diseno:
-     --color-chinola-oscuro (#B8690B) sobre --color-superficie (#FFFFFF) da
-     4.14:1, por debajo del 4.5:1 que WCAG AA exige para texto normal.
-     Hasta que Diseno decida, solo puede usarse como:
-       - texto grande (>=24px, o >=18.7px en negrita), donde el minimo es 3:1
-       - color de iconos o bordes decorativos
-     Para texto pequeno sobre blanco usar --color-cacao (10.05:1).
-     --color-chinola (#FFB627) es un amarillo claro: NUNCA como texto sobre
-     blanco; su sitio es sobre --color-vitrina o como relleno. */
-  --color-chinola: #ffb627;
-  --color-chinola-oscuro: #b8690b;
-  --color-fresa: #e04663;
-  --color-fresa-fuerte: #b32947;
-  --color-menta: #4fa98a;
-  --color-cacao: #5b3a2e;
-  --color-coco: #fff8e7;
+  /* ---------- Color: superficies del pie sobre --vino (§5.12) ---------- */
+  --pie-avatar: rgba(255, 255, 255, 0.08); /* fondo de los avatares de red social */
+  --pie-linea: rgba(255, 255, 255, 0.12); /* borde superior de la linea legal */
+  --pie-legal: rgba(233, 207, 213, 0.75); /* texto legal, 6,5:1 sobre vino a 14px */
+  --halo-punto: 0 0 0 4px rgba(179, 48, 76, 0.3); /* §6.1.2, --fresa al 30% */
 
-  /* ---------- Funcionales y de estado ---------- */
-  --color-whatsapp: #0f7a4e;
-  --color-whatsapp-hover: #0b6440;
-  --color-abierto: #0f7a4e;
-  --color-cerrado: #8b6b2e;
-  --color-agotado: #8b8386;
-  --color-error: #c2303e;
-  --color-exito: #0f7a4e;
-  --color-foco: #ffb627;
-  --color-overlay: rgba(38, 25, 28, 0.58);
+  /* ---------- Tipografia (§3) ---------- */
+  --display: 'Young Serif', Georgia, 'Times New Roman', serif;
+  --italica: 'Instrument Serif', Georgia, serif;
+  --texto: Figtree, 'Segoe UI', Helvetica, Arial, sans-serif;
 
-  /* ---------- ADN de sabor ----------
-     Un color por sabor del catalogo. Sirve como fondo de la ilustracion y como
-     firma cromatica de la tarjeta. El 'id' del helado en helados.json coincide
-     con el nombre del token cuando es posible. */
-  --sabor-coco: #e8d9b5;
-  --sabor-chinola: #f2a50c;
-  --sabor-mango: #f07b1f;
-  --sabor-morir: #ffb85c;
-  --sabor-dulceleche: #c98a3c;
-  --sabor-chocolate: #6b3a2a;
-  --sabor-fresa: #e04663;
-  --sabor-zapote: #a8553c;
-  --sabor-habichuela: #8c5a3b;
-  --sabor-lechosa: #f2994a;
-
-  /* ---------- Tipografia ----------
-     Gabarito para display/titulos, Hanken Grotesque para cuerpo y UI.
-     Las escalas con clamp() son fluidas: no hacen falta media queries. */
-  --fuente-display: 'Gabarito', sans-serif;
-  --fuente-cuerpo: 'Hanken Grotesque', sans-serif;
-  --txt-hero: clamp(2.75rem, 9.5vw, 4.5rem);
-  --txt-h2: clamp(1.75rem, 5.5vw, 2.75rem);
-  --txt-h3: 1.125rem;
-  --txt-precio: 1.375rem;
-  --txt-body: 1rem;
-  --txt-meta: 0.875rem;
-  --txt-etiqueta: 0.75rem;
-  --txt-boton: 1rem;
-
-  /* ---------- Espaciado (escala base 4px) ---------- */
-  --e-1: 4px;
-  --e-2: 8px;
-  --e-3: 12px;
-  --e-4: 16px;
-  --e-5: 20px;
-  --e-6: 24px;
-  --e-8: 32px;
-  --e-10: 40px;
-  --e-12: 48px;
-  --e-16: 64px;
-  --e-20: 80px;
-  --margen-pagina: clamp(20px, 5vw, 64px);
-  --pad-seccion: clamp(48px, 9vw, 112px);
-  --ancho-max: 1200px;
-
-  /* ---------- Radios (asimetricos, parte del caracter de marca) ----------
-     No son decorativos: 'cubeta' imita el envase, 'hoja' el borde superior de
-     la hoja inferior movil. No sustituir por un radio uniforme. */
-  --radio-cubeta: 28px 28px 14px 14px;
+  /* ---------- Geometria de marca (§4.5) ---------- */
+  --r: 18px;
   --radio-pastilla: 999px;
-  --radio-hoja: 32px 32px 0 0;
-  --radio-modal: 24px;
-  --radio-input: 14px;
-  --radio-img: 20px 20px 0 0;
+  --radio-carta: 28px;
+  --radio-escena: 36px;
+  --radio-campo: 12px;
+  --radio-foco: 6px;
 
-  /* ---------- Sombras (tintadas en cacao, nunca gris neutro) ---------- */
-  --sombra-1: 0 1px 2px rgba(38, 25, 28, 0.05), 0 2px 8px rgba(38, 25, 28, 0.04);
-  --sombra-2: 0 2px 4px rgba(38, 25, 28, 0.06), 0 10px 24px -6px rgba(38, 25, 28, 0.1);
-  --sombra-3: 0 8px 20px rgba(38, 25, 28, 0.1), 0 24px 48px -12px rgba(38, 25, 28, 0.18);
-  --sombra-hoja: 0 -8px 32px rgba(38, 25, 28, 0.24);
+  /* ---------- Sombras (tintadas en vino, nunca gris neutro) ---------- */
+  --sombra: 0 1px 2px rgba(62, 26, 36, 0.06), 0 24px 48px -32px rgba(62, 26, 36, 0.45);
+  --sombra-hover: 0 1px 2px rgba(62, 26, 36, 0.06), 0 36px 60px -32px rgba(62, 26, 36, 0.5);
+  --sombra-arco: 0 40px 80px -46px rgba(62, 26, 36, 0.7);
+  --sombra-polaroid: 0 22px 40px -18px rgba(62, 26, 36, 0.55); /* §4.4 */
+  --sombra-toldo: 0 2px 0 rgba(62, 26, 36, 0.08); /* §4.1, se aplica con filter: drop-shadow() */
+  --sombra-carta: inset 0 0 0 10px #fff, inset 0 0 0 11px var(--rosa-2),
+    0 30px 70px -48px rgba(62, 26, 36, 0.55);
 
-  /* ---------- Transiciones ---------- */
-  --t-rapido: 120ms;
-  --t-base: 200ms;
-  --t-medio: 280ms;
-  --t-lento: 420ms;
-  --ease-salida: cubic-bezier(0.2, 0.9, 0.2, 1);
-  --ease-rebote: cubic-bezier(0.34, 1.56, 0.64, 1);
+  /* ---------- Transiciones (§4.5) ---------- */
+  --t-color: 0.25s;
+  --t-translate: 0.2s;
+  --t-tarjeta: 0.35s;
+  --t-foto: 0.7s;
+  --t-fondo-seccion: 0.8s;
+  --ease-entrada: cubic-bezier(0.2, 0.7, 0.2, 1);
 
-  /* ---------- Layout del header ----------
-     Alturas del header en sus dos estados. El umbral de scroll que dispara el
-     cambio (80px) vive en src/config.js porque lo necesita JavaScript.
-     Se implementa en una fase posterior (RF-01.3). */
-  --alto-header: 72px;
-  --alto-header-compacto: 56px;
+  /* ---------- Layout del header (usado por src/config.js) ---------- */
+  --alto-header: 120px; /* 86 de la fila + 34 del toldo (§5.2 y §4.1) */
 }

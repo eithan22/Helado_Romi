@@ -1,0 +1,9 @@
+/* Marco comun: lo unico que sobrevivio del App.module.css de la Fase 1. */
+
+.principal {
+  /* Empuja el pie al fondo cuando el contenido no llena la pantalla.
+     100dvh en lugar de 100vh para no pelear con la barra del navegador movil. */
+  min-height: calc(100dvh - var(--alto-header));
+  display: flex;
+  flex-direction: column;
+}

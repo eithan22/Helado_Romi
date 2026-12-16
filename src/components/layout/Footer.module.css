@@ -1,20 +1,167 @@
-/* Footer base. Comparte el fondo "vitrina" del header para cerrar la pagina
-   con el mismo tono oscuro con el que abre. */
+/* ==========================================================================
+   PIE — docs/06-diseno.md §5.12
+   Los px, colores y breakpoints salen del documento. Derivados (el documento no
+   los fija): el gap de la rejilla, los margenes internos de cada columna y el
+   ritmo de la linea legal.
+   ========================================================================== */
 
-.footer {
-  margin-top: auto;
-  background-color: var(--color-vitrina);
-  border-top: 1px solid var(--color-borde-vitrina);
-  padding-block: var(--e-8);
+.pie {
+  padding-top: 72px;
+  background-color: var(--vino);
+  color: var(--rosa-pie);
 }
 
-.interior {
+.rejilla {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1.2fr;
+  gap: 40px;
+}
+
+/* ---------- Columna 1: marca ---------- */
+
+.marca {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.logo {
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  box-shadow: 0 0 0 3px var(--rosa);
+}
+
+.textosMarca {
   display: flex;
   flex-direction: column;
-  gap: var(--e-2);
+  gap: 2px;
 }
 
-.derechos {
-  font-size: var(--txt-meta);
-  color: var(--color-texto-inv-suave);
+.nombre {
+  font-family: var(--display);
+  font-size: 21px;
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+  color: var(--blanco);
+}
+
+.secundaria {
+  font-size: 13px;
+  line-height: 1.2;
+}
+
+.descripcion {
+  max-width: 340px;
+  margin-top: 20px;
+  font-size: 16px;
+}
+
+/* ---------- Avatares de red social ---------- */
+
+.redes {
+  display: flex;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.avatar {
+  display: grid;
+  place-items: center;
+  /* 44x44 reales: es el minimo tactil y ademas lo que pide §5.12 */
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radio-pastilla);
+  background-color: var(--pie-avatar);
+  color: var(--rosa-pie);
+  transition: background-color var(--t-color), color var(--t-color);
+}
+
+.avatar:hover {
+  background-color: var(--fresa);
+  color: var(--blanco);
+}
+
+.avatar svg {
+  width: 20px;
+  height: 20px;
+}
+
+/* ---------- Columnas 2 y 3 ---------- */
+
+.tituloColumna {
+  /* Sobrescribe la regla global de h2 (Young Serif): aqui es etiqueta de
+     columna, no titular (§3.2, Figtree 700) */
+  font-family: var(--texto);
+  font-weight: 700;
+  font-size: 14px;
+  line-height: 1;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--blanco);
+}
+
+.lista {
+  display: flex;
+  flex-direction: column;
+  margin-top: 18px;
+}
+
+.enlace {
+  display: inline-flex;
+  align-items: center;
+  /* 44px de area tactil en todo enlace (§11.1) */
+  min-height: 44px;
+  transition: color var(--t-color);
+}
+
+.enlace:hover {
+  color: var(--blanco);
+}
+
+.dato {
+  /* Las lineas de horario no son enlaces, pero comparten el alto de renglon
+     para que las dos columnas se lean a la misma cadencia */
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 16px;
+}
+
+.dato b {
+  font-weight: 600;
+  color: var(--blanco);
+}
+
+/* ---------- Linea legal ---------- */
+
+.base {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 6px 24px;
+  margin-top: 48px;
+  padding-block: 22px;
+  border-top: 1px solid var(--pie-linea);
+  font-size: 14px;
+  color: var(--pie-legal);
+}
+
+/* ---------- Breakpoints reales del sistema (§4.5) ---------- */
+
+@media (max-width: 900px) {
+  .rejilla {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  /* La marca pasa a ocupar las dos columnas (§5.12) */
+  .rejilla > :first-child {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 560px) {
+  .rejilla {
+    grid-template-columns: 1fr;
+  }
 }

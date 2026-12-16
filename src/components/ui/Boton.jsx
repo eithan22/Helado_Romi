@@ -1,0 +1,68 @@
+import { Link } from 'react-router-dom'
+
+import estilos from './Boton.module.css'
+
+/**
+ * Botón y enlace de acción — docs/06-diseno.md §5.8. Unica fuente de verdad de
+ * las cuatro formas que existen en el diseño:
+ *
+ *   variante="solido"  .btn        fondo fresa, texto blanco (accion principal)
+ *   variante="leche"   .btn--leche el mismo boton sobre fondo fresa o vino
+ *   variante="enlace"  .enlace     texto fresa con flecha que se desplaza
+ *   tamano="compacto"  .nav .btn   46px / 15px, el del header
+ *
+ * No existe .btn--borde: esta declarado en el canvas pero no se usa en ninguna
+ * vista, asi que no se construye. Tampoco hay estado :disabled (§5.8).
+ *
+ * El icono va como children: <Boton to="/x"><IconoWhatsApp />Pedir</Boton>.
+ *
+ * @param {{ to?: string, href?: string, variante?: 'solido'|'leche'|'enlace',
+ *           tamano?: 'normal'|'compacto', className?: string,
+ *           children: React.ReactNode }} props
+ */
+function Boton({
+  to,
+  href,
+  variante = 'solido',
+  tamano = 'normal',
+  className = '',
+  children,
+  ...resto
+}) {
+  const clases = [
+    estilos.base,
+    variante === 'enlace' ? estilos.enlace : estilos.pastilla,
+    estilos[variante],
+    tamano === 'compacto' && estilos.compacto,
+    className,
+  ]
+    .filter(Boolean)
+    .join(' ')
+
+  const contenido = (
+    <>
+      {children}
+      {variante === 'enlace' && (
+        <span className={estilos.flecha} aria-hidden="true">
+          →
+        </span>
+      )}
+    </>
+  )
+
+  if (to) {
+    return (
+      <Link className={clases} to={to} {...resto}>
+        {contenido}
+      </Link>
+    )
+  }
+
+  return (
+    <a className={clases} href={href} {...resto}>
+      {contenido}
+    </a>
+  )
+}
+
+export default Boton

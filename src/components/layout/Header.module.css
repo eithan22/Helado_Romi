@@ -1,57 +1,154 @@
-/* Header base. Fondo "vitrina" (oscuro) para que la marca resalte sobre el
-   fondo menta de la pagina. */
+/* ==========================================================================
+   CABECERA — docs/06-diseno.md §5.2 (marca, nav, boton) y §4.1 (toldo)
+   Los px, los colores y las duraciones salen del documento. Lo unico derivado
+   son los gaps entre marca, nav y boton, que el documento no fija.
+   ========================================================================== */
 
 .header {
   position: sticky;
   top: 0;
-  z-index: 10;
-  background-color: var(--color-vitrina);
-  border-bottom: 1px solid var(--color-borde-vitrina);
-  /* La transicion ya esta lista para el cambio de altura de RF-01.3 */
-  transition: padding-block var(--t-medio) var(--ease-salida);
-  padding-block: var(--e-3);
+  z-index: 50;
+  background-color: var(--leche);
 }
 
 .interior {
   display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 24px;
+  min-height: 86px;
+}
+
+/* ---------- Marca ---------- */
+
+.marca {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  /* Empuja nav y boton a la derecha sin necesitar justify-content */
+  margin-inline-end: auto;
+}
+
+.logo {
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  /* El aro rosa es box-shadow, no border: no empuja el layout */
+  box-shadow: 0 0 0 3px var(--rosa);
+}
+
+.textosMarca {
+  display: flex;
   flex-direction: column;
-  gap: var(--e-1);
+  gap: 2px;
 }
 
 .nombre {
-  font-family: var(--fuente-display);
-  font-size: var(--txt-h3);
-  font-weight: 800;
-  letter-spacing: -0.015em;
-  color: var(--color-texto-inv);
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: 21px;
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+  color: var(--vino);
 }
 
-.eslogan {
-  font-size: var(--txt-etiqueta);
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  color: var(--color-chinola);
+.secundaria {
+  font-size: 13px;
+  line-height: 1.2;
+  color: var(--gris);
 }
 
-/* Desde tablet: marca y eslogan en una sola linea, separados por un punto */
-@media (min-width: 768px) {
-  .interior {
-    flex-direction: row;
-    align-items: baseline;
-    gap: var(--e-3);
+/* ---------- Nav (§5.2, estados que cierran P-10) ---------- */
+
+.nav {
+  display: flex;
+  align-items: center;
+}
+
+.enlaceNav {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  /* 44px reales de area tactil (§11.1) */
+  min-height: 44px;
+  padding-inline: 16px;
+  font-weight: 500;
+  color: var(--vino);
+  white-space: nowrap;
+}
+
+/* El subrayado crece de izquierda a derecha; en reposo esta escalado a 0, asi
+   que no ocupa nada ni parpadea */
+.enlaceNav::after {
+  content: '';
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  bottom: 8px;
+  height: 2px;
+  background-color: var(--fresa);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s var(--ease-entrada);
+}
+
+.enlaceNav:hover::after {
+  transform: scaleX(1);
+}
+
+/* Activo: texto fresa y el subrayado ya desplegado. El foco lo resuelve el
+   anillo global de global.css, no hace falta nada aqui. */
+.activo {
+  color: var(--fresa);
+}
+
+.activo::after {
+  transform: scaleX(1);
+}
+
+/* ---------- Toldo a rayas (§4.1) ----------
+   Rayas de 40px alternando fresa y leche, recortadas abajo en feston de 40px
+   de paso. Las dos capas de mask se suman (mask-composite: add por defecto):
+   la primera deja la banda superior maciza, la segunda la fila de semicirculos.
+   El -webkit-mask es para Safari anterior a 15.4; sin el, el toldo se ve como
+   una banda rayada recta, que degrada sin romper nada. */
+
+.toldo {
+  height: 34px;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--fresa) 0 40px,
+    var(--leche) 40px 80px
+  );
+  -webkit-mask: linear-gradient(#000 0 0) top / 100% 14px no-repeat,
+    radial-gradient(circle at 50% 0, #000 19.5px, transparent 20.5px) 0 14px /
+      40px 20px repeat-x;
+  mask: linear-gradient(#000 0 0) top / 100% 14px no-repeat,
+    radial-gradient(circle at 50% 0, #000 19.5px, transparent 20.5px) 0 14px /
+      40px 20px repeat-x;
+  filter: drop-shadow(var(--sombra-toldo));
+}
+
+/* ---------- Movil: <=900px, el breakpoint principal (§5.2, P-11) ---------- */
+
+@media (max-width: 900px) {
+  /* La marca y el boton se quedan en la primera fila; el nav baja entero */
+  .nav {
+    order: 3;
+    width: 100%;
+    /* Tira con scroll horizontal, sin barra visible */
+    overflow-x: auto;
+    scrollbar-width: none;
+    /* El margen negativo compensa el padding-inline del primer enlace, para
+       que "Inicio" quede alineado con el borde del contenedor */
+    margin-inline: -16px;
   }
 
-  .nombre {
-    font-size: var(--txt-precio);
+  .nav::-webkit-scrollbar {
+    display: none;
   }
 
-  .eslogan {
-    color: var(--color-texto-inv-suave);
-  }
-
-  .eslogan::before {
-    content: '•';
-    margin-right: var(--e-3);
-    color: var(--color-chinola);
+  .secundaria {
+    display: none;
   }
 }

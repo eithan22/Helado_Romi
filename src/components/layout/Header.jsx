@@ -1,28 +1,83 @@
+import { Link, NavLink } from 'react-router-dom'
+
 import negocio from '../../data/negocio.json'
+import Boton from '../ui/Boton.jsx'
+import IconoWhatsApp from '../ui/IconoWhatsApp.jsx'
 import estilos from './Header.module.css'
 
 /**
- * Header base del sitio.
+ * Cabecera del sitio — docs/06-diseno.md §5.2 (marca + nav + boton Pedir) y
+ * §4.1 (el toldo a rayas que cuelga del borde inferior).
  *
- * ALCANCE DE ESTA FASE: solo identidad de marca (nombre + eslogan) leida de
- * negocio.json. Todavia NO incluye:
- *   - RF-01.1 navegacion por anclas (Destacados, Vitrina, Historia, Contacto)
- *   - RF-01.2 contador de items del pedido
- *   - RF-01.3 estado compacto al pasar el umbral de scroll de 80px
+ * ALCANCE DE ESTA PIEZA: estructura, estados del nav y comportamiento movil.
+ * Deliberadamente NO incluye:
+ *   - el estado compacto al pasar UMBRAL_SCROLL_HEADER (RF-01.3): el diseno
+ *     aprobado no lo tiene, la cabecera mide siempre 86px
+ *   - menu hamburguesa: P-11 esta cerrada en negativo, cuatro enlaces caben
+ *     como tira con scroll horizontal (§5.2)
+ *   - boton flotante de WhatsApp: P-16 cerrada en negativo (§8.3)
  *
- * Se deja como <header> con position sticky para que las fases siguientes solo
- * tengan que anadir contenido, no rehacer el posicionamiento.
+ * El nombre de la marca ya NO es un h1: ese lugar es del titular del Hero.
  */
+const ENLACES = [
+  { to: '/', texto: 'Inicio' },
+  { to: '/menu', texto: 'Menú' },
+  { to: '/nosotros', texto: 'Nosotros' },
+  { to: '/contacto', texto: 'Contacto' },
+]
+
 function Header() {
   return (
     <header className={estilos.header}>
       <div className={`contenedor ${estilos.interior}`}>
-        {/* El nombre del negocio es el h1 solo mientras no exista el Hero.
-            Cuando el Hero entre en escena, este pasa a ser un enlace/marca y el
-            h1 se movera al titular del Hero, para no tener dos h1 en la pagina. */}
-        <h1 className={estilos.nombre}>{negocio.nombre}</h1>
-        <p className={estilos.eslogan}>{negocio.eslogan}</p>
+        <Link className={estilos.marca} to="/">
+          {/* alt="" porque el enlace ya se nombra con su propio texto: ponerle
+              alt al logo duplicaria el anuncio del lector (§7) */}
+          <img
+            className={estilos.logo}
+            src="/img/marca/logo-badge-hd.png"
+            alt=""
+            width="54"
+            height="54"
+          />
+          <span className={estilos.textosMarca}>
+            <span className={estilos.nombre}>{negocio.nombre}</span>
+            {/* Literal de §5.2. negocio.eslogan dice otra cosa ("Helados
+                artesanales, receta familiar"): manda el diseno hasta que
+                Planificacion alinee el dato (06-diseno §9) */}
+            <span className={estilos.secundaria}>
+              Helados artesanales · Santo Domingo
+            </span>
+          </span>
+        </Link>
+
+        <nav className={estilos.nav} aria-label="Principal">
+          {/* NavLink pone aria-current="page" por su cuenta. `end` evita que
+              "/" quede activo en todas las rutas */}
+          {ENLACES.map((enlace) => (
+            <NavLink
+              key={enlace.to}
+              to={enlace.to}
+              end
+              className={({ isActive }) =>
+                `${estilos.enlaceNav} ${isActive ? estilos.activo : ''}`
+              }
+            >
+              {enlace.texto}
+            </NavLink>
+          ))}
+        </nav>
+
+        {/* Siempre visible, tambien en movil: no se colapsa (§8.3) */}
+        <Boton to="/contacto" tamano="compacto">
+          <IconoWhatsApp />
+          Pedir
+        </Boton>
       </div>
+
+      {/* Elemento firma: toldo a rayas de borde a borde, hecho con mask CSS y
+          cero imagenes (§4.1). Decorativo puro. */}
+      <div className={estilos.toldo} aria-hidden="true" />
     </header>
   )
 }

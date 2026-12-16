@@ -1,0 +1,90 @@
+/* ==========================================================================
+   BOTÓN Y ENLACE DE ACCIÓN — docs/06-diseno.md §5.8
+   El orden de las reglas importa: .compacto va despues de .pastilla porque
+   tienen la misma especificidad y debe ganar.
+   ========================================================================== */
+
+.base {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: background-color var(--t-color), color var(--t-color),
+    translate var(--t-translate);
+}
+
+/* El icono no se dimensiona a si mismo: lo hace el boton (§5.8, 19px) */
+.base svg {
+  width: 19px;
+  height: 19px;
+  flex-shrink: 0;
+}
+
+/* ---------- Geometria comun de las dos variantes de pastilla ---------- */
+
+.pastilla {
+  min-height: 52px;
+  padding: 0 28px;
+  border-radius: var(--radio-pastilla);
+  font-size: 16px;
+  line-height: 1;
+}
+
+/* ---------- Colores por variante ---------- */
+
+.solido {
+  background-color: var(--fresa);
+  color: var(--blanco);
+}
+
+.solido:hover {
+  background-color: var(--fresa-osc);
+  translate: 0 -2px;
+}
+
+.leche {
+  background-color: var(--leche);
+  color: var(--fresa);
+}
+
+.leche:hover {
+  background-color: var(--blanco);
+  color: var(--fresa-osc);
+  translate: 0 -2px;
+}
+
+.solido:active,
+.leche:active {
+  translate: 0 1px;
+}
+
+/* ---------- Tamano compacto: el del header (§5.8) ---------- */
+
+.compacto {
+  min-height: 46px;
+  padding: 0 22px;
+  font-size: 15px;
+}
+
+/* ---------- Variante enlace con flecha ---------- */
+
+.enlace {
+  gap: 8px;
+  /* 44px reales de area tactil aunque el texto mida 17px (§11.1) */
+  min-height: 44px;
+  color: var(--fresa);
+}
+
+.enlace:hover {
+  color: var(--fresa-osc);
+}
+
+.flecha {
+  transition: translate var(--t-translate);
+}
+
+.enlace:hover .flecha {
+  translate: 4px 0;
+}
