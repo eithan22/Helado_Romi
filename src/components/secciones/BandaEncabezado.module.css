@@ -1,0 +1,46 @@
+/* ==========================================================================
+   BANDA DE ENCABEZADO DE VISTA INTERIOR — docs/06-diseno.md §5.3
+   Ritmo vertical propio (§4.5), no usa .seccion.
+   ========================================================================== */
+
+.banda {
+  padding-block: clamp(56px, 7vw, 96px) clamp(48px, 6vw, 80px);
+  background-color: var(--rosa);
+  text-align: center;
+}
+
+.migas {
+  font-size: 14px;
+  color: var(--gris);
+}
+
+.miga {
+  font-weight: 600;
+  color: var(--fresa);
+}
+
+.miga:hover {
+  color: var(--fresa-osc);
+}
+
+.titulo {
+  margin-top: 14px;
+  font-size: clamp(42px, 6.2vw, 80px);
+}
+
+.it {
+  font-family: var(--italica);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 1.08em;
+  letter-spacing: 0;
+  color: var(--fresa);
+}
+
+.apoyo {
+  max-width: 620px;
+  margin-inline: auto;
+  margin-top: 16px;
+  font-size: clamp(17px, 1.4vw, 19px);
+  color: var(--gris);
+}

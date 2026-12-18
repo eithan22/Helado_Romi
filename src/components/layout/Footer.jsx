@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 
 import negocio from '../../data/negocio.json'
+import IconoInstagram from '../ui/IconoInstagram.jsx'
 import IconoWhatsApp from '../ui/IconoWhatsApp.jsx'
 import estilos from './Footer.module.css'
 
@@ -32,29 +33,6 @@ const HORARIO = [
 
 const URL_WHATSAPP = `https://wa.me/${negocio.whatsapp}`
 const URL_INSTAGRAM = `https://instagram.com/${negocio.instagram.replace('@', '')}`
-
-/**
- * Icono de Instagram. Inline y no en ui/ porque de momento solo lo usa el pie;
- * se muda a ui/IconoInstagram.jsx cuando lo pida Contacto (§6.4, via 2).
- * lucide-react tampoco trae este: es un icono de marca.
- */
-function IconoInstagram() {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.8"
-      strokeLinecap="round"
-      aria-hidden="true"
-      focusable="false"
-    >
-      <rect x="3" y="3" width="18" height="18" rx="5" />
-      <circle cx="12" cy="12" r="3.8" />
-      <circle cx="17.3" cy="6.7" r="1.1" fill="currentColor" stroke="none" />
-    </svg>
-  )
-}
 
 function Footer() {
   // Se calcula en cada render, no al cargar el modulo: asi una pestana abierta

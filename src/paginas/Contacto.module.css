@@ -1,0 +1,15 @@
+/* Vista Contacto — docs/06-diseno.md §6.4: dos columnas que caen a una en el
+   breakpoint principal del sistema. */
+
+.rejilla {
+  display: grid;
+  grid-template-columns: 0.95fr 1.05fr;
+  gap: clamp(32px, 4vw, 56px);
+  align-items: start;
+}
+
+@media (max-width: 900px) {
+  .rejilla {
+    grid-template-columns: 1fr;
+  }
+}

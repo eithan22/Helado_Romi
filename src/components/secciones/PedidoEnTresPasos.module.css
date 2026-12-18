@@ -1,0 +1,21 @@
+/* ==========================================================================
+   "TU PEDIDO EN TRES PASOS" — docs/06-diseno.md §6.4.3
+   ========================================================================== */
+
+.seccionCrema {
+  background-color: var(--crema);
+}
+
+.titulo {
+  font-size: clamp(32px, 4.2vw, 52px);
+  text-align: center;
+}
+
+.it {
+  font-family: var(--italica);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 1.08em;
+  letter-spacing: 0;
+  color: var(--fresa);
+}

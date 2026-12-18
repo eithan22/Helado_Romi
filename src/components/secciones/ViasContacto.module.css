@@ -1,0 +1,89 @@
+/* ==========================================================================
+   VÍAS DE CONTACTO — docs/06-diseno.md §6.4
+   ========================================================================== */
+
+.vias {
+  display: grid;
+  gap: 20px;
+}
+
+.via {
+  display: grid;
+  grid-template-columns: 52px 1fr;
+  gap: 18px;
+  padding: 24px;
+  border-radius: var(--r);
+  background-color: var(--blanco);
+  box-shadow: var(--sombra);
+}
+
+.icono {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: var(--radio-pastilla);
+  background-color: var(--rosa);
+  color: var(--fresa);
+}
+
+.icono svg {
+  width: 22px;
+  height: 22px;
+}
+
+.etiqueta {
+  /* Etiqueta pequena, no titular: sobrescribe la regla global de h2 (§6.4) */
+  font-family: var(--texto);
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 1.2;
+  letter-spacing: 0;
+  color: var(--gris);
+}
+
+.dato {
+  display: block;
+  margin-top: 4px;
+  font-family: var(--display);
+  font-size: 24px;
+  line-height: 1.2;
+  color: var(--vino);
+}
+
+/* Solo los datos que son enlace reaccionan */
+a.dato:hover {
+  color: var(--fresa);
+}
+
+.nota {
+  margin-top: 8px;
+  font-size: 15px;
+  color: var(--gris);
+}
+
+.horario {
+  margin-top: 8px;
+  font-size: 15px;
+}
+
+.horario > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding-block: 6px;
+}
+
+.horario > div + div {
+  border-top: 1px solid var(--linea);
+}
+
+.horario dt {
+  font-weight: 600;
+  color: var(--vino);
+}
+
+.horario dd {
+  color: var(--gris);
+  text-align: right;
+}

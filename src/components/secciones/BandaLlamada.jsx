@@ -13,12 +13,18 @@ import estilos from './BandaLlamada.module.css'
  * La palabra de acento va SIEMPRE al final del titular: es así en los tres
  * textos reales de §5.11. Si alguna vez va en medio, cambia esta firma.
  *
- * @param {{ titulo: string, acento: string, parrafo: string }} props
+ * El festón se envuelve en el color de la sección anterior: si arriba no hay
+ * --leche, sin eso queda una franja clara de 22px (§4.2).
+ *
+ * @param {{ titulo: string, acento: string, parrafo: string,
+ *           fondoPrevio?: string }} props
  */
-function BandaLlamada({ titulo, acento, parrafo }) {
+function BandaLlamada({ titulo, acento, parrafo, fondoPrevio = 'var(--leche)' }) {
   return (
     <>
-      <Feston color="var(--fresa)" />
+      <div style={{ backgroundColor: fondoPrevio }}>
+        <Feston color="var(--fresa)" />
+      </div>
 
       <section className={estilos.banda}>
         <div className={`contenedor ${estilos.rejilla}`}>

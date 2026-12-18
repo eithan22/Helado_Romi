@@ -16,6 +16,10 @@ import estilos from './Boton.module.css'
  *
  * El icono va como children: <Boton to="/x"><IconoWhatsApp />Pedir</Boton>.
  *
+ * Tres formas segun el destino: `to` -> <Link>, `href` -> <a>, y sin ninguno
+ * de los dos -> <button type="button">, que es lo correcto para una accion que
+ * no navega (hoy, el envio del formulario de Contacto, pendiente de P-23).
+ *
  * @param {{ to?: string, href?: string, variante?: 'solido'|'leche'|'enlace',
  *           tamano?: 'normal'|'compacto', className?: string,
  *           children: React.ReactNode }} props
@@ -58,10 +62,19 @@ function Boton({
     )
   }
 
+  if (href) {
+    return (
+      <a className={clases} href={href} {...resto}>
+        {contenido}
+      </a>
+    )
+  }
+
+  // Sin destino es un boton de verdad, no un enlace falso a "#"
   return (
-    <a className={clases} href={href} {...resto}>
+    <button className={clases} type="button" {...resto}>
       {contenido}
-    </a>
+    </button>
   )
 }
 

@@ -1,3 +1,4 @@
+import FotoArco from '../ui/FotoArco.jsx'
 import Feston from '../ui/Feston.jsx'
 import estilos from './ComoEnLaCasa.module.css'
 
@@ -30,17 +31,13 @@ function ComoEnLaCasa() {
     <>
       <section className={`seccion ${estilos.seccionRosa}`}>
         <div className={`contenedor ${estilos.rejilla}`}>
-          <div className={estilos.arco}>
-            {/* shortcut: placeholder vectorial. La foto real es de vasitos
-                recién tapados (§7); se reemplaza al cerrar P-18. */}
-            <img
-              src="/img/helados/coco.svg"
-              alt="Vasitos recién tapados, listos para entregar"
-              width="400"
-              height="500"
-              loading="lazy"
-            />
-          </div>
+          {/* shortcut: placeholder vectorial. La foto real es de vasitos
+              recién tapados (§7); se reemplaza al cerrar P-18. */}
+          <FotoArco
+            className={estilos.foto}
+            src="/img/helados/coco.svg"
+            alt="Vasitos recién tapados, listos para entregar"
+          />
 
           <div>
             <h2 className={estilos.titulo}>

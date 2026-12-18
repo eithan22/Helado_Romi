@@ -1,0 +1,26 @@
+/* ==========================================================================
+   POLAROID — docs/06-diseno.md §4.4
+   ========================================================================== */
+
+.polaroid {
+  padding: 10px 10px 0;
+  background-color: var(--blanco);
+  rotate: -5deg;
+  box-shadow: var(--sombra-polaroid);
+}
+
+.polaroid img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+}
+
+.pie {
+  padding: 8px 2px 10px;
+  font-family: var(--italica);
+  font-style: italic;
+  font-size: 19px;
+  line-height: 1.2;
+  text-align: center;
+  color: var(--fresa);
+}

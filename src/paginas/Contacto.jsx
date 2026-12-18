@@ -1,18 +1,34 @@
+import BandaEncabezado from '../components/secciones/BandaEncabezado.jsx'
+import ViasContacto from '../components/secciones/ViasContacto.jsx'
+import FormularioContacto from '../components/secciones/FormularioContacto.jsx'
+import PedidoEnTresPasos from '../components/secciones/PedidoEnTresPasos.jsx'
+import estilos from './Contacto.module.css'
+
 /**
  * Vista Contacto — docs/06-diseno.md §6.4.
  *
- * PLACEHOLDER: solo existe para que el router tenga algo que renderizar. El
- * contenido real (banda de encabezado, las cuatro vías de contacto, el
- * formulario y los tres pasos) es la tarea siguiente.
+ * No lleva banda de llamada: ya es la pagina de contacto (§5.11). Por eso solo
+ * tiene dos festones, y el ultimo bloque enlaza directo con el pie.
  */
 function Contacto() {
   return (
-    <section className="seccion">
-      <div className="contenedor">
-        <h1>Escríbenos y lo coordinamos</h1>
-        <p>En construcción.</p>
-      </div>
-    </section>
+    <>
+      <BandaEncabezado
+        vista="Contacto"
+        titulo="Escríbenos y"
+        acento="lo coordinamos"
+        parrafo="Trabajamos por encargo. Nos dices qué quieres y para cuándo, y lo dejamos listo."
+      />
+
+      <section className="seccion">
+        <div className={`contenedor ${estilos.rejilla}`}>
+          <ViasContacto />
+          <FormularioContacto />
+        </div>
+      </section>
+
+      <PedidoEnTresPasos />
+    </>
   )
 }
 

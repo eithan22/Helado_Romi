@@ -1,0 +1,62 @@
+/* ==========================================================================
+   LA HISTORIA — docs/06-diseno.md §6.3.2, §4.3 (arco) y §4.4 (polaroid)
+   Derivados: el gap de la rejilla y el hueco del marco, proporcional al de la
+   polaroid de esta vista (mas chica que la del Hero).
+   ========================================================================== */
+
+.rejilla {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: clamp(40px, 6vw, 88px);
+  align-items: center;
+}
+
+.marco {
+  position: relative;
+  /* Hueco para que la polaroid sobresalga sin recortarse */
+  padding: 0 0 50px 50px;
+}
+
+/* Solo el ancho y la posicion: el resto lo pone ui/Polaroid. En Nosotros la
+   polaroid es mas chica que en el Hero (§4.4) */
+.polaroid {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: clamp(140px, 15vw, 180px);
+}
+
+/* ---------- Columna de texto ---------- */
+
+.titulo {
+  font-size: clamp(32px, 4.2vw, 52px);
+}
+
+.it {
+  font-family: var(--italica);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 1.08em;
+  letter-spacing: 0;
+  color: var(--fresa);
+}
+
+.parrafo {
+  margin-top: 18px;
+  font-size: 18px;
+  color: var(--gris);
+}
+
+/* ---------- Breakpoint principal: 900px (§4.5) ---------- */
+
+@media (max-width: 900px) {
+  .rejilla {
+    grid-template-columns: 1fr;
+  }
+
+  .marco {
+    max-width: 460px;
+    margin-inline: auto;
+    padding: 0 0 44px 44px;
+  }
+}

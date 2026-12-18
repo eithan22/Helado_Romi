@@ -27,13 +27,18 @@
   --texto-sobre-fresa: rgba(255, 255, 255, 0.88); /* §5.11, parrafo de la banda, 5,1:1 */
   --rosa-sobre-vino: #ffb9c6;
   --rosa-hover-fila: #fff3f5;
-  --gris-placeholder: #9c8489; /* ver P-25: no pasa 4.5:1, pendiente decision */
+  /* Borde de campo: #9c8489 da 3,3:1 sobre --leche y pasa el 3:1 que WCAG
+     1.4.11 pide para el contorno de un control. --rosa-2 daba 1,3:1 (§11.2) */
+  --borde-campo: #9c8489;
+  /* Placeholder subido de #9c8489 (3,3:1) a 4,6:1 — cierra P-25 (§11.2) */
+  --gris-placeholder: #8a7075;
 
   /* ---------- Color: superficies del pie sobre --vino (§5.12) ---------- */
   --pie-avatar: rgba(255, 255, 255, 0.08); /* fondo de los avatares de red social */
   --pie-linea: rgba(255, 255, 255, 0.12); /* borde superior de la linea legal */
   --pie-legal: rgba(233, 207, 213, 0.75); /* texto legal, 6,5:1 sobre vino a 14px */
   --halo-punto: 0 0 0 4px rgba(179, 48, 76, 0.3); /* §6.1.2, --fresa al 30% */
+  --halo-sello: 0 0 0 6px rgba(255, 255, 255, 0.1); /* §6.2, sello de "Arma tu tanda" */
 
   /* ---------- Tipografia (§3) ---------- */
   --display: 'Young Serif', Georgia, 'Times New Roman', serif;

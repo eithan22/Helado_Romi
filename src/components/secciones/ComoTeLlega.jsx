@@ -1,10 +1,11 @@
+import Pasos from '../ui/Pasos.jsx'
 import estilos from './ComoTeLlega.module.css'
 
 /**
  * "Del congelador de casa a tus manos" — docs/06-diseno.md §6.1.5 y §5.9.
  *
- * Los tres pasos son los mismos de Contacto (§5.9). Se quedan locales hasta que
- * Contacto exista: ahí se mueven a ui/Pasos.jsx sin cambiar una coma.
+ * Los pasos 2 y 3 son LITERALMENTE los mismos de Contacto (§5.9); el 1 cambia.
+ * Si editas alguno de los dos ultimos, edita tambien PedidoEnTresPasos.jsx.
  */
 const PASOS = [
   {
@@ -36,18 +37,7 @@ function ComoTeLlega() {
           </p>
         </div>
 
-        {/* <ol> porque el orden de los tres pasos es el contenido (§5.9) */}
-        <ol className={estilos.pasos}>
-          {PASOS.map((paso, i) => (
-            <li key={paso.titulo} className={estilos.paso}>
-              <span className={estilos.numero} aria-hidden="true">
-                {i + 1}
-              </span>
-              <h3 className={estilos.pasoTitulo}>{paso.titulo}</h3>
-              <p className={estilos.pasoTexto}>{paso.texto}</p>
-            </li>
-          ))}
-        </ol>
+        <Pasos pasos={PASOS} />
       </div>
     </section>
   )
