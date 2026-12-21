@@ -80,4 +80,12 @@
   --fresa-conector: rgba(179, 48, 76, 0.45); /* conector punteado entre los 3 pasos de Contacto */
   --linea-filete: rgba(62, 26, 36, 0.2); /* filetes de EscogeComoLoQuieres, LoQueNoCambia y MisionVision */
   --linea-crema: rgba(62, 26, 36, 0.16); /* separador de fila de LaCarta sobre fondo crema (Cremosos) */
+
+  /* ---------- Hoja de opciones y carrito lateral (v4.2.0) ---------- */
+  --velo: rgba(62, 26, 36, 0.45); /* fondo oscuro detras de la hoja y el carrito */
+  --radio-opcion: 14px; /* botones Vasito/Fundita de la hoja de opciones */
+  --sombra-hoja: 0 30px 80px rgba(62, 26, 36, 0.35);
+  --sombra-cesta: -20px 0 60px rgba(62, 26, 36, 0.25);
+  --sombra-cesta-movil: 0 -20px 60px rgba(62, 26, 36, 0.3);
+  --sombra-opcion: inset 0 0 0 1px var(--fresa); /* opcion de presentacion seleccionada */
 }

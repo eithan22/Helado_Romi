@@ -150,19 +150,29 @@
 .accion {
   display: flex;
   align-items: center;
-  gap: 14px;
-  min-height: 44px;
-  margin-top: 2px;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  margin-top: 12px;
 }
 
-.pedir {
+.agregar {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  justify-content: center;
   min-height: 44px;
-  font-size: 15px;
-  font-weight: 600;
+  padding-inline: 18px;
+  border: 1.5px solid var(--fresa);
+  border-radius: var(--radio-pastilla);
   color: var(--fresa);
+  font-weight: 600;
+  font-size: 15px;
+  white-space: nowrap;
+  transition: background-color var(--t-color), color var(--t-color);
+}
+
+.agregar:hover {
+  background-color: var(--fresa);
+  color: var(--leche);
 }
 
 .ok {
@@ -232,9 +242,5 @@
   .descripcion {
     margin-top: 3px;
     font-size: 15px;
-  }
-
-  .pedir {
-    font-size: 14px;
   }
 }

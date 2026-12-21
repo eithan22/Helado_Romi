@@ -1,7 +1,7 @@
 import { useState } from 'react'
 
 import { CATEGORIAS } from '../../config.js'
-import Stepper from '../ui/Stepper.jsx'
+import { formatearPresentaciones } from '../../utils/pedido.js'
 import estilos from './LaCarta.module.css'
 
 /**
@@ -11,7 +11,10 @@ import estilos from './LaCarta.module.css'
  * grande que cambia según qué sabor tiene el foco, y su lista al lado.
  *
  * Recibe el catálogo completo (ya no filtrado por chips, que desaparecieron)
- * más `pedido` (de hooks/usePedido): cada fila agrega/quita del carrito.
+ * más `pedido` (de hooks/usePedido). Cada fila ya no agrega/quita directo:
+ * un solo botón "+ Agregar"/"+ Agregar más" llama a `onAbrir(sabor)`, que abre
+ * la hoja de opciones (AgregarSabor, v4.2.0) donde se elige presentación y
+ * cantidad de una vez.
  */
 const INFO_GRUPO = {
   frutales: {
@@ -37,7 +40,9 @@ const INFO_GRUPO = {
   },
 }
 
-function Fila({ sabor, seleccionada, onSeleccionar, cantidad, onAgregar, onQuitar }) {
+function Fila({ sabor, seleccionada, onSeleccionar, cv, cf, onAbrir }) {
+  const enPedido = cv + cf > 0
+
   return (
     <li className={`${estilos.fila} ${seleccionada ? estilos.filaOn : ''}`}>
       {/* Controla la foto de la categoria; es un boton real, no un <li> con
@@ -58,27 +63,25 @@ function Fila({ sabor, seleccionada, onSeleccionar, cantidad, onAgregar, onQuita
       </button>
 
       <div className={estilos.accion}>
-        {cantidad > 0 ? (
-          <>
-            <Stepper
-              nombre={sabor.nombre}
-              cantidad={cantidad}
-              onMas={onAgregar}
-              onMenos={onQuitar}
-            />
-            <span className={estilos.ok}>En tu pedido</span>
-          </>
-        ) : (
-          <button type="button" className={estilos.pedir} onClick={onAgregar}>
-            Agregar al pedido <b aria-hidden="true">+</b>
-          </button>
+        <button
+          type="button"
+          className={estilos.agregar}
+          aria-label={`Agregar ${sabor.nombre} al pedido`}
+          onClick={() => onAbrir(sabor)}
+        >
+          {enPedido ? '+ Agregar más' : '+ Agregar'}
+        </button>
+        {enPedido && (
+          <span className={estilos.ok}>
+            En tu pedido: {formatearPresentaciones(cv, cf)}
+          </span>
         )}
       </div>
     </li>
   )
 }
 
-function Grupo({ info, sabores, pedido }) {
+function Grupo({ info, sabores, pedido, onAbrir }) {
   const [seleccionado, setSeleccionado] = useState(sabores[0].id)
   const activo = sabores.find((sabor) => sabor.id === seleccionado) ?? sabores[0]
 
@@ -117,9 +120,9 @@ function Grupo({ info, sabores, pedido }) {
                 sabor={sabor}
                 seleccionada={sabor.id === seleccionado}
                 onSeleccionar={() => setSeleccionado(sabor.id)}
-                cantidad={pedido.cantidadDeSabor(sabor.id)}
-                onAgregar={() => pedido.agregarSabor(sabor.id)}
-                onQuitar={() => pedido.quitarSabor(sabor.id)}
+                cv={pedido.cantidades[`${sabor.id}|v`] || 0}
+                cf={pedido.cantidades[`${sabor.id}|f`] || 0}
+                onAbrir={onAbrir}
               />
             ))}
           </ul>
@@ -129,8 +132,8 @@ function Grupo({ info, sabores, pedido }) {
   )
 }
 
-/** @param {{ sabores: Array<object>, pedido: object }} props */
-function LaCarta({ sabores, pedido }) {
+/** @param {{ sabores: Array<object>, pedido: object, onAbrir: (sabor: object) => void }} props */
+function LaCarta({ sabores, pedido, onAbrir }) {
   const grupos = CATEGORIAS.map((categoria) => ({
     categoria,
     info: INFO_GRUPO[categoria],
@@ -145,6 +148,7 @@ function LaCarta({ sabores, pedido }) {
           info={grupo.info}
           sabores={grupo.sabores}
           pedido={pedido}
+          onAbrir={onAbrir}
         />
       ))}
     </>

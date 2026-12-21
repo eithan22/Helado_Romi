@@ -4,7 +4,7 @@ import estilos from './Stepper.module.css'
  * Stepper de cantidad — docs/06-diseno.md §5.6. Píldora con borde fresa de
  * 1.5px y dos botones de 44×44 reales (sin ayuda de padding).
  *
- * Lo usan LaCarta (una por fila) y TuPedido (una por línea).
+ * Lo usan AgregarSabor (la cantidad de la hoja) y PanelPedido (una por línea).
  *
  * @param {{ nombre: string, cantidad: number, onMas: () => void,
  *           onMenos: () => void }} props

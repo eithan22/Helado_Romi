@@ -19,7 +19,7 @@ function ContactoRemision() {
         WhatsApp. Es la forma más rápida y no tienes que escribir nada a mano.
       </p>
 
-      <Boton to="/menu#tu-pedido" className={estilos.boton}>
+      <Boton to="/menu" className={estilos.boton}>
         Ir al menú y pedir
       </Boton>
 

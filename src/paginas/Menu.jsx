@@ -1,7 +1,10 @@
+import { useState } from 'react'
+
 import BandaEncabezado from '../components/secciones/BandaEncabezado.jsx'
 import LaCarta from '../components/catalogo/LaCarta.jsx'
+import AgregarSabor from '../components/catalogo/AgregarSabor.jsx'
+import PanelPedido from '../components/catalogo/PanelPedido.jsx'
 import EscogeComoLoQuieres from '../components/secciones/EscogeComoLoQuieres.jsx'
-import TuPedido from '../components/secciones/TuPedido.jsx'
 import BarraPedido from '../components/ui/BarraPedido.jsx'
 import FotoArco from '../components/ui/FotoArco.jsx'
 import helados from '../data/helados.json'
@@ -9,16 +12,20 @@ import { usePedido } from '../hooks/usePedido.js'
 import estilos from './Menu.module.css'
 
 /**
- * Vista Menú — docs/06-diseno.md §6.2, en el orden del documento (v4.0.0).
+ * Vista Menú — docs/06-diseno.md §6.2 (v4.2.0: hoja de opciones + carrito
+ * lateral, reemplaza a la sección "Tu pedido").
  *
- * El carrito vive aqui (hooks/usePedido) y baja por props a LaCarta, a
- * TuPedido y a la barra flotante: los tres necesitan el mismo estado a la vez.
- * Ya no hay filtro de categorias (los chips desaparecieron, §5.4): LaCarta
- * recibe el catalogo completo y se reparte solo por categoria.
+ * El carrito vive aqui (hooks/usePedido) y baja por props a LaCarta, a la
+ * barra flotante, a la hoja de opciones y al carrito lateral: todos necesitan
+ * el mismo estado a la vez. `saborAbierto` y `cestaAbierta` son de esta vista:
+ * deciden si se montan AgregarSabor/PanelPedido (solo existen mientras estan
+ * abiertos, ver hooks/useDialogoModal.js).
  */
 function Menu() {
   const pedido = usePedido()
   const hayPedido = pedido.total > 0
+  const [saborAbierto, setSaborAbierto] = useState(null)
+  const [cestaAbierta, setCestaAbierta] = useState(false)
 
   return (
     <div className={hayPedido ? estilos.espacioBarra : undefined}>
@@ -37,11 +44,28 @@ function Menu() {
         }
       />
 
-      <LaCarta sabores={helados} pedido={pedido} />
+      <LaCarta sabores={helados} pedido={pedido} onAbrir={setSaborAbierto} />
       <EscogeComoLoQuieres />
-      <TuPedido pedido={pedido} sabores={helados} />
 
-      {hayPedido && <BarraPedido total={pedido.total} />}
+      {hayPedido && (
+        <BarraPedido pedido={pedido} onAbrir={() => setCestaAbierta(true)} />
+      )}
+
+      {saborAbierto && (
+        <AgregarSabor
+          sabor={saborAbierto}
+          pedido={pedido}
+          onCerrar={() => setSaborAbierto(null)}
+        />
+      )}
+
+      {cestaAbierta && (
+        <PanelPedido
+          pedido={pedido}
+          sabores={helados}
+          onCerrar={() => setCestaAbierta(false)}
+        />
+      )}
     </div>
   )
 }

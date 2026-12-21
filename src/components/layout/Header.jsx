@@ -71,7 +71,7 @@ function Header() {
         </nav>
 
         {/* Siempre visible, tambien en movil: no se colapsa (§8.3) */}
-        <Boton to="/menu#tu-pedido" tamano="compacto">
+        <Boton to="/menu" tamano="compacto">
           <IconoWhatsApp />
           Pedir
         </Boton>

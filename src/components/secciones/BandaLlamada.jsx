@@ -37,7 +37,7 @@ function BandaLlamada({ titulo, acento, parrafo, fondoPrevio = 'var(--leche)' })
           </div>
 
           {/* Todas las acciones del sitio desembocan en el pedido del Menú (§8.1) */}
-          <Boton to="/menu#tu-pedido" variante="leche">
+          <Boton to="/menu" variante="leche">
             <IconoWhatsApp />
             Hacer mi pedido
           </Boton>

@@ -22,8 +22,16 @@
 }
 
 .texto {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.25;
   font-size: 14px;
   color: var(--rosa-2);
+}
+
+.texto b {
+  font-size: 16px;
+  color: var(--leche);
 }
 
 @media (max-width: 480px) {

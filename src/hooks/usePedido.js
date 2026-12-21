@@ -40,7 +40,8 @@ function leerGuardado() {
  * para producción).
  *
  * Primer hook del proyecto: antes ningun estado se compartia entre mas de dos
- * hermanos. Aqui lo necesitan LaCarta, BarraPedido y TuPedido a la vez.
+ * hermanos. Aqui lo necesitan LaCarta, BarraPedido, AgregarSabor y PanelPedido
+ * a la vez (v4.2.0: hoja de opciones + carrito lateral).
  */
 export function usePedido() {
   const [cantidades, setCantidades] = useState(leerGuardado)
@@ -98,49 +99,13 @@ export function usePedido() {
     })
   }
 
-  // Todas las claves ("id|v" e "id|f") que pertenecen a un sabor, en el orden
-  // en que se agregaron (el orden de Object.keys, que JS conserva).
-  function lineasDe(id) {
-    return Object.keys(cantidades).filter((clave) => clave.split('|')[0] === id)
-  }
-
-  /** Suma de todas las presentaciones de un sabor — lo que pinta LaCarta. */
-  function cantidadDeSabor(id) {
-    return lineasDe(id).reduce((suma, clave) => suma + cantidades[clave], 0)
-  }
-
-  /** "Agregar al pedido" de LaCarta: suma a la primera línea del sabor, o crea una en vasito. */
-  function agregarSabor(id) {
-    const lineas = lineasDe(id)
-    agregar(lineas.length ? lineas[0] : `${id}|v`)
-  }
-
-  /** Stepper de la fila de LaCarta: resta de la última línea del sabor. */
-  function quitarSabor(id) {
-    const lineas = lineasDe(id)
-    if (lineas.length) quitar(lineas[lineas.length - 1])
-  }
-
-  /** Mueve la cantidad de una línea a la otra presentación del mismo sabor (TuPedido). */
-  function cambiarPresentacion(clave, presentacion) {
-    const [id, actual] = clave.split('|')
-    if (actual === presentacion) return
-    const claveNueva = `${id}|${presentacion}`
-
-    setCantidades((cantidadesActuales) => {
-      const resto = { ...cantidadesActuales }
-      const cantidadAMover = resto[clave] || 0
-      delete resto[clave]
-      resto[claveNueva] = Math.min((resto[claveNueva] || 0) + cantidadAMover, TOPE_CANTIDAD)
-      return resto
-    })
-  }
-
-  /** "+ Agregar también en vasito/fundita" de TuPedido: crea la otra línea con 1. */
-  function agregarOtraPresentacion(clave) {
-    const [id, presentacion] = clave.split('|')
-    const otra = presentacion === 'v' ? 'f' : 'v'
-    agregar(`${id}|${otra}`)
+  /** Confirmar de la hoja de opciones: suma `cantidad` a la línea "id|presentacion". */
+  function agregarPresentacion(id, presentacion, cantidad) {
+    const clave = `${id}|${presentacion}`
+    setCantidades((actual) => ({
+      ...actual,
+      [clave]: Math.min((actual[clave] || 0) + cantidad, TOPE_CANTIDAD),
+    }))
   }
 
   const total = Object.values(cantidades).reduce((suma, n) => suma + n, 0)
@@ -149,11 +114,7 @@ export function usePedido() {
     cantidades,
     agregar,
     quitar,
-    cantidadDeSabor,
-    agregarSabor,
-    quitarSabor,
-    cambiarPresentacion,
-    agregarOtraPresentacion,
+    agregarPresentacion,
     total,
   }
 }

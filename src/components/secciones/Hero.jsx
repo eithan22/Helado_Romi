@@ -32,7 +32,7 @@ function Hero() {
 
           <div className={estilos.acciones}>
             <Boton to="/menu">Ver el menú</Boton>
-            <Boton to="/menu#tu-pedido" variante="enlace">
+            <Boton to="/menu" variante="enlace">
               Hacer mi pedido
             </Boton>
           </div>

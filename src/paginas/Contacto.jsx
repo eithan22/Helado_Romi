@@ -30,7 +30,7 @@ function Contacto() {
               <IconoWhatsApp />
               Escribir por WhatsApp
             </Boton>
-            <Boton to="/menu#tu-pedido" variante="enlace">
+            <Boton to="/menu" variante="enlace">
               ¿Quieres pedir? Ve al menú
             </Boton>
           </>
