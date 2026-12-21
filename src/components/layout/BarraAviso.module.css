@@ -1,0 +1,40 @@
+/* ==========================================================================
+   BARRA DE AVISO — docs/06-diseno.md §5.1
+   ========================================================================== */
+
+.aviso {
+  background-color: var(--vino);
+  color: var(--rosa-aviso);
+  font-size: 14px;
+}
+
+.interior {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 4px 22px;
+  min-height: 38px;
+  text-align: center;
+}
+
+.interior b {
+  color: var(--blanco);
+  font-weight: 600;
+}
+
+@media (max-width: 640px) {
+  .aviso {
+    font-size: 12.5px;
+  }
+
+  .interior {
+    min-height: 32px;
+    padding-block: 4px;
+  }
+
+  /* Una sola línea en móvil: el WhatsApp ya está en el botón "Pedir" */
+  .interior > span:last-child {
+    display: none;
+  }
+}

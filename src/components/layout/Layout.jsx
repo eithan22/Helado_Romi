@@ -1,15 +1,14 @@
 import { useEffect } from 'react'
 import { Outlet, useLocation } from 'react-router-dom'
 
+import BarraAviso from './BarraAviso.jsx'
 import Header from './Header.jsx'
 import Footer from './Footer.jsx'
 import estilos from './Layout.module.css'
 
 /**
- * Marco comun de las cuatro vistas — docs/06-diseno.md §5.2 y §5.12.
+ * Marco comun de las cuatro vistas — docs/06-diseno.md §5.1, §5.2 y §5.12.
  * Es la ruta padre: cada pagina se pinta dentro del <main> via <Outlet>.
- *
- * Todavia NO incluye la barra superior de aviso (§5.1): es la pieza siguiente.
  */
 function Layout() {
   const { pathname } = useLocation()
@@ -27,6 +26,7 @@ function Layout() {
         Saltar al contenido
       </a>
 
+      <BarraAviso />
       <Header />
 
       <main id="contenido-principal" className={estilos.principal}>

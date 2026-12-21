@@ -75,3 +75,30 @@
     padding-top: 24px;
   }
 }
+
+@media (max-width: 640px) {
+  .titulo {
+    font-size: clamp(25px, 7.2vw, 29px);
+    line-height: 1.12;
+  }
+
+  .mv {
+    margin-top: 24px;
+  }
+
+  .item,
+  .item:first-child,
+  .item + .item {
+    padding-block: 14px;
+  }
+
+  .itemTitulo {
+    font-size: 30px;
+  }
+
+  .texto {
+    margin-top: 6px;
+    font-size: 17px;
+    line-height: 1.5;
+  }
+}

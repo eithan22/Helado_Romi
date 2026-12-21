@@ -19,3 +19,10 @@
   letter-spacing: 0;
   color: var(--fresa);
 }
+
+@media (max-width: 640px) {
+  .titulo {
+    font-size: clamp(25px, 7.2vw, 29px);
+    line-height: 1.12;
+  }
+}

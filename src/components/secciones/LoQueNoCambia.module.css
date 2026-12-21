@@ -86,3 +86,33 @@
     border-bottom: 1px solid var(--linea-filete);
   }
 }
+
+@media (max-width: 640px) {
+  .titulo {
+    font-size: clamp(25px, 7.2vw, 29px);
+    line-height: 1.12;
+  }
+
+  .valores {
+    margin-top: 22px;
+  }
+
+  .valor,
+  .valor:first-child,
+  .valor:last-child {
+    padding-block: 16px;
+  }
+
+  .numero {
+    font-size: 36px;
+  }
+
+  .valorTitulo {
+    margin-top: 4px;
+  }
+
+  .valorTexto {
+    margin-top: 5px;
+    font-size: 15px;
+  }
+}

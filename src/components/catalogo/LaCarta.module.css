@@ -73,6 +73,10 @@
 
 /* ---------- Columna de texto ---------- */
 
+.txt {
+  min-width: 0;
+}
+
 .h2 {
   font-size: clamp(36px, 4vw, 52px);
 }
@@ -168,17 +172,69 @@
   color: var(--fresa);
 }
 
-/* ---------- Breakpoint principal: 900px (§4.5) ---------- */
+/* ---------- Breakpoint principal: 900px (§4.5) ----------
+   Orden movil: titulo, descripcion, foto (apaisada 4:3, sin pie de foto) y
+   lista. .txt pasa a display:contents para que su h2/bajada/lista se puedan
+   ordenar por separado junto a .fotos, igual que el artefacto. */
 
 @media (max-width: 900px) {
   .catIn {
     grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .txt {
+    display: contents;
+  }
+
+  .h2 {
+    order: 1;
+  }
+
+  .bajada {
+    order: 2;
   }
 
   .fotos,
   .fotosInv {
-    order: -1;
-    max-width: 340px;
-    margin-inline: auto;
+    order: 3;
+    max-width: none;
+    width: 100%;
+    margin: 24px 0 4px;
+  }
+
+  .marcoArco,
+  .marcoRecto {
+    aspect-ratio: 4 / 3;
+    border-radius: var(--radio-apaisada);
+  }
+
+  .leyenda {
+    display: none;
+  }
+
+  .lista {
+    order: 4;
+    margin-top: 20px;
+  }
+}
+
+@media (max-width: 640px) {
+  .bajada {
+    margin-top: 8px;
+    font-size: 15.5px;
+  }
+
+  .nombre {
+    font-size: 20px;
+  }
+
+  .descripcion {
+    margin-top: 3px;
+    font-size: 15px;
+  }
+
+  .pedir {
+    font-size: 14px;
   }
 }

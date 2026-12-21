@@ -43,3 +43,22 @@
     justify-items: start;
   }
 }
+
+@media (max-width: 640px) {
+  .banda {
+    padding-block: 44px;
+  }
+
+  .rejilla {
+    gap: 20px;
+  }
+
+  .titulo {
+    font-size: clamp(25px, 7.2vw, 29px);
+    line-height: 1.12;
+  }
+
+  .parrafo {
+    font-size: 16px;
+  }
+}

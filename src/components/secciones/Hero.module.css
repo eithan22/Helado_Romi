@@ -80,3 +80,35 @@
     margin-inline: auto;
   }
 }
+
+/* ---------- Movil: <=640px (06-diseno.md §4.5) ---------- */
+
+@media (max-width: 640px) {
+  .hero {
+    padding-block: 28px 40px;
+  }
+
+  .sub {
+    font-size: 15.5px;
+  }
+
+  .titular {
+    font-size: clamp(30px, 8.6vw, 35px);
+    line-height: 1.1;
+  }
+
+  /* La polaroid se apoya sobre la esquina de la foto, sin hueco vacio */
+  .marco {
+    max-width: none;
+    width: 100%;
+    padding-bottom: 0;
+    margin-bottom: 88px;
+  }
+
+  .polaroid {
+    left: auto;
+    right: 10px;
+    bottom: -84px;
+    width: 104px;
+  }
+}

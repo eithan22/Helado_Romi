@@ -56,10 +56,9 @@
 
 .linea {
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  padding-block: 12px;
+  flex-direction: column;
+  gap: 10px;
+  padding-block: 16px;
   border-bottom: 1px solid var(--rosa-2);
 }
 
@@ -67,6 +66,93 @@
   font-family: var(--display);
   font-size: clamp(18px, 2vw, 21px);
   color: var(--vino);
+}
+
+.control {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px 14px;
+}
+
+/* ---------- Selector Vasito / Fundita ---------- */
+
+.seg {
+  display: inline-flex;
+  padding: 3px;
+  border-radius: var(--radio-pastilla);
+  background-color: var(--rosa);
+}
+
+.segBoton {
+  min-height: 40px;
+  padding-inline: 18px;
+  border-radius: var(--radio-pastilla);
+  font-weight: 600;
+  font-size: 15px;
+  color: var(--vino);
+  transition: background-color var(--t-color), color var(--t-color);
+}
+
+.segBoton[aria-pressed='true'] {
+  background-color: var(--fresa);
+  color: var(--leche);
+}
+
+/* ---------- "+ Agregar también en..." ---------- */
+
+.otra {
+  align-self: flex-start;
+  min-height: 36px;
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--fresa);
+}
+
+.otra:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* ---------- "¿Es para una fiesta o evento?" ---------- */
+
+.fiesta {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 52px;
+  padding: 10px 16px;
+  border: 1.5px solid var(--rosa-2);
+  border-radius: var(--radio-campo);
+  background-color: var(--leche);
+  color: var(--vino);
+  font-weight: 600;
+  font-size: 15px;
+  text-align: left;
+}
+
+.fiesta i {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border: 1.5px solid var(--fresa);
+  border-radius: 6px;
+  background-color: var(--leche);
+  color: var(--leche);
+  font-style: normal;
+}
+
+.fiesta[aria-pressed='true'] {
+  border-color: var(--fresa);
+  background-color: var(--blanco);
+}
+
+.fiesta[aria-pressed='true'] i {
+  background-color: var(--fresa);
 }
 
 .campos {
@@ -89,7 +175,6 @@
 }
 
 .campo input,
-.campo select,
 .campo textarea {
   width: 100%;
   min-height: 52px;
@@ -112,7 +197,6 @@
 }
 
 .campo input:focus,
-.campo select:focus,
 .campo textarea:focus {
   border-color: var(--fresa);
   background-color: var(--blanco);
@@ -131,6 +215,16 @@
 }
 
 @media (max-width: 640px) {
+  .titulo {
+    font-size: clamp(25px, 7.2vw, 29px);
+    line-height: 1.12;
+  }
+
+  .apoyo {
+    margin-top: 12px;
+    font-size: 15.5px;
+  }
+
   .campos {
     grid-template-columns: 1fr;
   }

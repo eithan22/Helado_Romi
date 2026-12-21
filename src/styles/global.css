@@ -187,3 +187,19 @@ a {
 .saltar-al-contenido:focus-visible {
   transform: translateY(0);
 }
+
+/* ---------- Movil: <=640px, el MOVILFIX de 06-diseno.md §4.5 ---------- */
+@media (max-width: 640px) {
+  body {
+    font-size: 16px;
+    line-height: 1.55;
+  }
+
+  .contenedor {
+    padding-inline: 20px;
+  }
+
+  .seccion {
+    padding-block: 52px;
+  }
+}

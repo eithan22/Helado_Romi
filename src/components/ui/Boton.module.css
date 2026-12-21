@@ -101,3 +101,24 @@
 .enlace:hover .flecha {
   translate: 4px 0;
 }
+
+/* ---------- Movil: <=640px (06-diseno.md §4.5) ---------- */
+
+@media (max-width: 640px) {
+  .compacto {
+    min-height: 38px;
+    padding: 0 14px;
+    font-size: 14px;
+    gap: 7px;
+  }
+
+  .compacto svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  .enlace {
+    min-height: 40px;
+    font-size: 15px;
+  }
+}

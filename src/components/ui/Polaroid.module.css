@@ -24,3 +24,10 @@
   text-align: center;
   color: var(--fresa);
 }
+
+@media (max-width: 640px) {
+  .pie {
+    padding: 6px 2px 8px;
+    font-size: 16px;
+  }
+}

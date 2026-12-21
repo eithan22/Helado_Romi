@@ -117,9 +117,9 @@ function Grupo({ info, sabores, pedido }) {
                 sabor={sabor}
                 seleccionada={sabor.id === seleccionado}
                 onSeleccionar={() => setSeleccionado(sabor.id)}
-                cantidad={pedido.cantidades[sabor.id] ?? 0}
-                onAgregar={() => pedido.agregar(sabor.id)}
-                onQuitar={() => pedido.quitar(sabor.id)}
+                cantidad={pedido.cantidadDeSabor(sabor.id)}
+                onAgregar={() => pedido.agregarSabor(sabor.id)}
+                onQuitar={() => pedido.quitarSabor(sabor.id)}
               />
             ))}
           </ul>

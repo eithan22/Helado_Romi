@@ -13,3 +13,20 @@
   bottom: 0;
   width: clamp(140px, 15vw, 180px);
 }
+
+/* Movil: la polaroid se apoya sobre la esquina de la foto, sin hueco vacio */
+@media (max-width: 640px) {
+  .marco {
+    max-width: none;
+    width: 100%;
+    padding-bottom: 0;
+    margin-bottom: 88px;
+  }
+
+  .polaroid {
+    left: auto;
+    right: 10px;
+    bottom: -84px;
+    width: 104px;
+  }
+}

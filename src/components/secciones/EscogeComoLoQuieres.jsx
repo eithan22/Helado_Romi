@@ -18,7 +18,7 @@ const FORMATOS = [
   },
   {
     nombre: 'Para tus fiestas',
-    texto: 'Agenda tu pedido con tiempo y te llega congeladito.',
+    texto: 'Márcalo en tu pedido y agenda con tiempo; te llega congeladito.',
   },
 ]
 
@@ -36,8 +36,8 @@ function EscogeComoLoQuieres() {
               Escoge cómo <em className={estilos.it}>lo quieres</em>
             </h2>
             <p className={estilos.apoyo}>
-              Se pide por encargo. El tamaño y el precio te los confirmamos por
-              WhatsApp.
+              Se pide por encargo. Eliges vasito o fundita por cada sabor, y el
+              tamaño y el precio te los confirmamos por WhatsApp.
             </p>
           </div>
 

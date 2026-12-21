@@ -59,3 +59,20 @@
     transform: translateX(-50%);
   }
 }
+
+@media (max-width: 640px) {
+  .cinta {
+    padding-block: 12px;
+  }
+
+  .sabor {
+    font-size: 18px;
+  }
+
+  .sabor::after {
+    width: 7px;
+    height: 7px;
+    margin-inline: 22px;
+    box-shadow: 0 0 0 3px rgba(179, 48, 76, 0.3);
+  }
+}

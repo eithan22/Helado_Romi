@@ -81,3 +81,15 @@
     border-top: 1px solid var(--linea-filete);
   }
 }
+
+@media (max-width: 640px) {
+  .titulo {
+    font-size: clamp(25px, 7.2vw, 29px);
+    line-height: 1.12;
+  }
+
+  .apoyo {
+    margin-top: 12px;
+    font-size: 15.5px;
+  }
+}

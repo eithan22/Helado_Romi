@@ -78,3 +78,25 @@
     max-width: 400px;
   }
 }
+
+/* ---------- Movil: <=640px (06-diseno.md §4.5) ---------- */
+
+@media (max-width: 640px) {
+  .banda {
+    padding-block: 24px 36px;
+  }
+
+  .titulo {
+    font-size: clamp(30px, 8.6vw, 35px);
+    line-height: 1.1;
+  }
+
+  .apoyo {
+    font-size: 15.5px;
+  }
+
+  .media {
+    max-width: none;
+    width: 100%;
+  }
+}

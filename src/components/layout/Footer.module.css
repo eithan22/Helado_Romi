@@ -165,3 +165,39 @@
     grid-template-columns: 1fr;
   }
 }
+
+@media (max-width: 640px) {
+  .pie {
+    padding-top: 44px;
+  }
+
+  .rejilla {
+    gap: 28px 20px;
+  }
+
+  /* Enlaces de Paginas en linea, no en columna (§4.5) */
+  .lista {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 0 18px;
+  }
+
+  .enlace {
+    min-height: 34px;
+  }
+
+  .redes {
+    margin-top: 16px;
+  }
+
+  .avatar {
+    width: 40px;
+    height: 40px;
+  }
+
+  .base {
+    margin-top: 32px;
+    padding-block: 18px;
+    font-size: 13px;
+  }
+}

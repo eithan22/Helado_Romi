@@ -36,3 +36,21 @@
   line-height: 1.7;
   color: var(--gris);
 }
+
+@media (max-width: 640px) {
+  .titulo {
+    font-size: clamp(25px, 7.2vw, 29px);
+    line-height: 1.12;
+  }
+
+  .destacado {
+    font-size: 17.5px;
+    line-height: 1.55;
+  }
+
+  .parrafo {
+    margin-top: 13px;
+    font-size: 16px;
+    line-height: 1.65;
+  }
+}
