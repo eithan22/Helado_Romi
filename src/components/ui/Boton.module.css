@@ -68,6 +68,19 @@
   font-size: 15px;
 }
 
+/* ---------- Tamano grande: la cabecera de Contacto (v4.0.0, §5.8) ---------- */
+
+.grande {
+  min-height: 60px;
+  padding: 0 34px;
+  font-size: 17px;
+}
+
+.grande svg {
+  width: 22px;
+  height: 22px;
+}
+
 /* ---------- Variante enlace con flecha ---------- */
 
 .enlace {

@@ -27,9 +27,7 @@ export const UMBRAL_SCROLL_HEADER = 80
 export const CLAVE_PEDIDO = 'heladeria_pedido_v1'
 
 /**
- * Categorias validas del catalogo (SRS seccion 3.1).
- * 'todos' no es una categoria real del dato: es la opcion de filtro que
- * desactiva el filtrado por categoria.
+ * Categorias validas del catalogo (SRS seccion 3.1). Fijan el orden de los
+ * tres grupos de LaCarta (Frutales -> Cremosos -> Especiales).
  */
 export const CATEGORIAS = ['frutales', 'cremosos', 'especiales']
-export const FILTRO_TODOS = 'todos'

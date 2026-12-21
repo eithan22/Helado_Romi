@@ -1,99 +1,153 @@
-import { Link } from 'react-router-dom'
+import { useState } from 'react'
 
 import { CATEGORIAS } from '../../config.js'
+import Stepper from '../ui/Stepper.jsx'
 import estilos from './LaCarta.module.css'
 
 /**
- * La carta — docs/06-diseno.md §5.5, §5.7 y §6.2.3. En la Version final NO hay
- * rejilla de tarjetas de producto: el catalogo es una hoja con filas.
+ * La carta — docs/06-diseno.md §5.5 y §6.2.3 (v4.0.0). Ya no es una sola hoja
+ * de papel con filas: son tres secciones por categoría (Frutales → Cremosos →
+ * Especiales, el orden fijo de config.CATEGORIAS), cada una con una foto
+ * grande que cambia según qué sabor tiene el foco, y su lista al lado.
  *
- * Grupo y fila viven en el mismo archivo porque comparten CSS (la linea
- * punteada, el hover y el estado agotado). Si la fila crece, se parte.
+ * Recibe el catálogo completo (ya no filtrado por chips, que desaparecieron)
+ * más `pedido` (de hooks/usePedido): cada fila agrega/quita del carrito.
  */
-const ROTULOS = {
-  frutales: 'Frutales',
-  cremosos: 'Cremosos',
-  especiales: 'Especiales',
+const INFO_GRUPO = {
+  frutales: {
+    titulo: 'Frutales',
+    bajada: 'Sabores de fruta hechos helado artesanal.',
+    forma: 'arco',
+    fondo: 'leche',
+    invertido: false,
+  },
+  cremosos: {
+    titulo: 'Cremosos',
+    bajada: 'Cremosos, con receta de familia.',
+    forma: 'arco',
+    fondo: 'crema',
+    invertido: true,
+  },
+  especiales: {
+    titulo: 'Especiales',
+    bajada: 'Combinaciones de la casa y sabores de temporada.',
+    forma: 'rectangulo',
+    fondo: 'leche',
+    invertido: false,
+  },
 }
 
-function Fila({ sabor }) {
-  const agotado = !sabor.disponible
-  const accion = agotado ? 'Avísame cuando vuelva' : 'Pedir'
-
+function Fila({ sabor, seleccionada, onSeleccionar, cantidad, onAgregar, onQuitar }) {
   return (
-    <li>
-      <Link
-        className={`${estilos.fila} ${agotado ? estilos.agotada : ''}`}
-        to="/contacto"
-        // El enlace se nombra solo; por eso la miniatura va con alt="" (§7)
-        aria-label={`${sabor.nombre}, RD$${sabor.precio}. ${accion}`}
+    <li className={`${estilos.fila} ${seleccionada ? estilos.filaOn : ''}`}>
+      {/* Controla la foto de la categoria; es un boton real, no un <li> con
+          tabindex envolviendo a otro control (arreglo de accesibilidad de
+          06-diseno.md §11.2 punto 2) */}
+      <button
+        type="button"
+        className={estilos.filaBoton}
+        onMouseEnter={onSeleccionar}
+        onFocus={onSeleccionar}
+        onClick={onSeleccionar}
       >
-        <img
-          className={estilos.mini}
-          src={sabor.imagen}
-          alt=""
-          width="84"
-          height="84"
-          loading="lazy"
-        />
+        <span className={estilos.filaLinea}>
+          <span className={estilos.nombre}>{sabor.nombre}</span>
+          {sabor.etq && <span className={estilos.etiqueta}>{sabor.etq}</span>}
+        </span>
+        <p className={estilos.descripcion}>{sabor.descripcion}</p>
+      </button>
 
-        <div>
-          <p className={estilos.lineaNombre}>
-            <span className={estilos.nombre}>{sabor.nombre}</span>
-            {/* El gesto de carta de restaurante de toda la vida (§5.5) */}
-            <span className={estilos.puntos} aria-hidden="true" />
-            <span className={estilos.precio}>{`RD$${sabor.precio}`}</span>
-          </p>
-
-          <p className={estilos.descripcion}>{sabor.descripcion}</p>
-
-          <p className={estilos.pie}>
-            {sabor.etq && <span className={estilos.etiqueta}>{sabor.etq}</span>}
-            <span className={estilos.accion} aria-hidden="true">
-              {accion} →
-            </span>
-          </p>
-        </div>
-      </Link>
+      <div className={estilos.accion}>
+        {cantidad > 0 ? (
+          <>
+            <Stepper
+              nombre={sabor.nombre}
+              cantidad={cantidad}
+              onMas={onAgregar}
+              onMenos={onQuitar}
+            />
+            <span className={estilos.ok}>En tu pedido</span>
+          </>
+        ) : (
+          <button type="button" className={estilos.pedir} onClick={onAgregar}>
+            Agregar al pedido <b aria-hidden="true">+</b>
+          </button>
+        )}
+      </div>
     </li>
   )
 }
 
-/** @param {{ sabores: Array<object> }} props — ya filtrados por la pagina */
-function LaCarta({ sabores }) {
-  // Orden fijo Frutales -> Cremosos -> Especiales, el de config.CATEGORIAS.
-  // Al filtrar, los grupos vacios desaparecen solos.
+function Grupo({ info, sabores, pedido }) {
+  const [seleccionado, setSeleccionado] = useState(sabores[0].id)
+  const activo = sabores.find((sabor) => sabor.id === seleccionado) ?? sabores[0]
+
+  return (
+    <section
+      className={`${estilos.cat} ${info.fondo === 'crema' ? estilos.catAlt : ''}`}
+    >
+      <div className={`contenedor ${estilos.catIn}`}>
+        <div
+          className={`${estilos.fotos} ${info.invertido ? estilos.fotosInv : ''}`}
+          aria-hidden="true"
+        >
+          <div className={info.forma === 'rectangulo' ? estilos.marcoRecto : estilos.marcoArco}>
+            {sabores.map((sabor) => (
+              <img
+                key={sabor.id}
+                className={`${estilos.img} ${sabor.id === seleccionado ? estilos.imgOn : ''}`}
+                src={sabor.imagen}
+                alt=""
+              />
+            ))}
+          </div>
+          <p className={estilos.leyenda}>
+            {activo.num} · {activo.nombre}
+          </p>
+        </div>
+
+        <div className={estilos.txt}>
+          <h2 className={estilos.h2}>{info.titulo}</h2>
+          <p className={estilos.bajada}>{info.bajada}</p>
+
+          <ul className={estilos.lista}>
+            {sabores.map((sabor) => (
+              <Fila
+                key={sabor.id}
+                sabor={sabor}
+                seleccionada={sabor.id === seleccionado}
+                onSeleccionar={() => setSeleccionado(sabor.id)}
+                cantidad={pedido.cantidades[sabor.id] ?? 0}
+                onAgregar={() => pedido.agregar(sabor.id)}
+                onQuitar={() => pedido.quitar(sabor.id)}
+              />
+            ))}
+          </ul>
+        </div>
+      </div>
+    </section>
+  )
+}
+
+/** @param {{ sabores: Array<object>, pedido: object }} props */
+function LaCarta({ sabores, pedido }) {
   const grupos = CATEGORIAS.map((categoria) => ({
     categoria,
+    info: INFO_GRUPO[categoria],
     sabores: sabores.filter((sabor) => sabor.categoria === categoria),
   })).filter((grupo) => grupo.sabores.length > 0)
 
   return (
-    <section className={estilos.seccion}>
-      <div className="contenedor">
-        <div className={estilos.papel}>
-          <div className={estilos.cabecera}>
-            <h2 className={estilos.titulo}>La carta</h2>
-            <p className={estilos.subtitulo}>Precios por vasito de 8 onzas</p>
-          </div>
-
-          {grupos.map((grupo) => (
-            <div key={grupo.categoria} className={estilos.grupo}>
-              <h3 className={estilos.tituloGrupo}>{ROTULOS[grupo.categoria]}</h3>
-              <ul>
-                {grupo.sabores.map((sabor) => (
-                  <Fila key={sabor.id} sabor={sabor} />
-                ))}
-              </ul>
-            </div>
-          ))}
-
-          <p className={estilos.pieHoja}>
-            Todo se hace por tandas pequeñas, sin colorantes ni mezclas en polvo.
-          </p>
-        </div>
-      </div>
-    </section>
+    <>
+      {grupos.map((grupo) => (
+        <Grupo
+          key={grupo.categoria}
+          info={grupo.info}
+          sabores={grupo.sabores}
+          pedido={pedido}
+        />
+      ))}
+    </>
   )
 }
 

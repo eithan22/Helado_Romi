@@ -6,11 +6,14 @@ import estilos from './Pasos.module.css'
  * Es un <ol> porque el orden es el contenido. El numero es decorativo: el
  * lector ya anuncia "lista de 3 elementos" y su posicion.
  *
- * @param {{ pasos: Array<{titulo: string, texto: string}> }} props
+ * `conector` (v4.0.0, §5.11) dibuja la linea punteada entre pasos, por encima
+ * de 821px. Solo lo usa Contacto; Inicio sigue sin el (default false).
+ *
+ * @param {{ pasos: Array<{titulo: string, texto: string}>, conector?: boolean }} props
  */
-function Pasos({ pasos }) {
+function Pasos({ pasos, conector = false }) {
   return (
-    <ol className={estilos.pasos}>
+    <ol className={`${estilos.pasos} ${conector ? estilos.conector : ''}`}>
       {pasos.map((paso, i) => (
         <li key={paso.titulo}>
           <span className={estilos.numero} aria-hidden="true">

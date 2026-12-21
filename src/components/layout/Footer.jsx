@@ -3,14 +3,15 @@ import { Link } from 'react-router-dom'
 import negocio from '../../data/negocio.json'
 import IconoInstagram from '../ui/IconoInstagram.jsx'
 import IconoWhatsApp from '../ui/IconoWhatsApp.jsx'
+import { enlaceWhatsApp } from '../../utils/whatsapp.js'
 import estilos from './Footer.module.css'
 
 /**
- * Pie del sitio — docs/06-diseno.md §5.12 (cierra P-12).
+ * Pie del sitio — docs/06-diseno.md §5.10 (v4.0.0; antes §5.12 en la v3.0.0).
  *
  * Tres columnas sobre fondo --vino: marca + descripcion + avatares, PAGINAS y
  * PEDIDOS; cierra con la linea legal. No lleva banda de llamada: esa es una
- * seccion de pagina (§5.11), no del pie.
+ * seccion de pagina (§5.9), no del pie.
  */
 
 // Misma lista que el nav del Header; cuando haya mas vistas, las dos
@@ -22,16 +23,7 @@ const ENLACES = [
   { to: '/contacto', texto: 'Contacto' },
 ]
 
-// Literal de §5.12. negocio.json tiene el horario dia por dia y con otras horas
-// (10:00-20:00); manda el diseno hasta que Planificacion alinee el dato, igual
-// que con el eslogan del Header (06-diseno §9).
-const HORARIO = [
-  { dias: 'Lunes a viernes', horas: '9:00 AM – 7:00 PM' },
-  { dias: 'Sábado', horas: '9:00 AM – 4:00 PM' },
-  { dias: 'Domingo', horas: 'solo encargos coordinados' },
-]
-
-const URL_WHATSAPP = `https://wa.me/${negocio.whatsapp}`
+const URL_WHATSAPP = enlaceWhatsApp()
 const URL_INSTAGRAM = `https://instagram.com/${negocio.instagram.replace('@', '')}`
 
 function Footer() {
@@ -60,10 +52,10 @@ function Footer() {
             </span>
           </div>
 
-          {/* Texto literal del canvas (§5.12) */}
+          {/* Texto literal del canvas (§5.10) */}
           <p className={estilos.descripcion}>
-            Helado artesanal hecho por encargo, en tandas pequeñas, con la receta
-            de la casa. Santo Domingo, D.N.
+            Helados artesanales con receta de familia: sabores únicos y
+            cremosos, hechos por encargo en Santo Domingo, D.N.
           </p>
 
           <div className={estilos.redes}>
@@ -108,11 +100,12 @@ function Footer() {
         <div>
           <h2 className={estilos.tituloColumna}>Pedidos</h2>
           <ul className={estilos.lista}>
-            {HORARIO.map((dia) => (
-              <li key={dia.dias} className={estilos.dato}>
-                <b>{dia.dias}</b> · {dia.horas}
-              </li>
-            ))}
+            <li className={estilos.dato}>
+              <b>Por encargo</b> · agenda tu pedido con tiempo
+            </li>
+            <li className={estilos.dato}>
+              <b>Entrega</b> · Santo Domingo, D.N.
+            </li>
             <li className={estilos.dato}>
               <b>WhatsApp</b> ·{' '}
               <a
@@ -140,7 +133,7 @@ function Footer() {
       </div>
 
       <div className={`contenedor ${estilos.base}`}>
-        <p>{negocio.nombre} · Helados artesanales por encargo</p>
+        <p>{negocio.nombre} · Helados artesanales · Sabor dominicano</p>
         <p>© {anoActual}. Todos los derechos reservados.</p>
       </div>
     </footer>

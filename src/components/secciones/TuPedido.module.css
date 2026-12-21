@@ -1,16 +1,22 @@
 /* ==========================================================================
-   FORMULARIO DE PEDIDO — docs/06-diseno.md §6.4
+   TU PEDIDO — docs/06-diseno.md §6.2.5 (v4.0.0)
    ========================================================================== */
 
-.form {
-  padding: clamp(28px, 4vw, 44px);
-  border-radius: var(--r);
-  background-color: var(--blanco);
-  box-shadow: var(--sombra);
+.seccionCrema {
+  background-color: var(--crema);
+}
+
+.mp {
+  max-width: 760px;
+  margin-inline: auto;
+}
+
+.cabecera {
+  text-align: center;
 }
 
 .titulo {
-  font-size: clamp(28px, 3vw, 36px);
+  font-size: clamp(32px, 4.2vw, 52px);
 }
 
 .it {
@@ -23,24 +29,61 @@
 }
 
 .apoyo {
-  margin-top: 8px;
+  margin-top: 16px;
+  font-size: clamp(17px, 1.4vw, 19px);
   color: var(--gris);
+}
+
+/* El unico estado vacio real del sitio: dice que hacer, no solo que no hay nada */
+.vacio {
+  margin-top: 32px;
+  text-align: center;
+  color: var(--gris);
+}
+
+.caja {
+  margin-top: 32px;
+  padding: clamp(20px, 3vw, 32px);
+  border-radius: var(--radio-apaisada);
+  background-color: var(--leche);
+  box-shadow: var(--sombra-pedido);
+}
+
+.lista {
+  display: flex;
+  flex-direction: column;
+}
+
+.linea {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-block: 12px;
+  border-bottom: 1px solid var(--rosa-2);
+}
+
+.nombreLinea {
+  font-family: var(--display);
+  font-size: clamp(18px, 2vw, 21px);
+  color: var(--vino);
 }
 
 .campos {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 18px;
-  margin-top: 28px;
+  margin-top: 20px;
 }
 
 .ancho {
   grid-column: 1 / -1;
 }
 
-.campo label {
-  display: block;
-  margin-bottom: 6px;
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
   font-weight: 600;
   font-size: 15px;
 }
@@ -52,16 +95,15 @@
   min-height: 52px;
   padding: 12px 16px;
   border-radius: var(--radio-campo);
-  /* --rosa-2 daba 1,3:1 y no pasa el 3:1 de WCAG 1.4.11 para el contorno de un
-     control: aqui el borde es lo unico que dibuja el campo (§11.2) */
   border: 1.5px solid var(--borde-campo);
   background-color: var(--leche);
   color: var(--vino);
+  font-weight: 400;
   transition: border-color var(--t-color), background-color var(--t-color);
 }
 
 .campo textarea {
-  min-height: 130px;
+  min-height: 60px;
   resize: vertical;
 }
 
@@ -69,10 +111,6 @@
   color: var(--gris-placeholder);
 }
 
-/* Al enfocar, el borde pasa a fresa (5,8:1) y el fondo a blanco. El anillo
-   global de :focus-visible se mantiene para teclado: el documento pedia
-   outline:none, pero quitarlo del todo deja sin rastro de foco a quien navega
-   con teclado y poca vision (§11.1). */
 .campo input:focus,
 .campo select:focus,
 .campo textarea:focus {
@@ -82,18 +120,17 @@
 
 .enviar {
   width: 100%;
+  margin-top: 22px;
 }
 
 .nota {
   margin-top: 12px;
   text-align: center;
-  font-size: 15px;
+  font-size: 14px;
   color: var(--gris);
 }
 
-/* ---------- ≤560px (§6.4) ---------- */
-
-@media (max-width: 560px) {
+@media (max-width: 640px) {
   .campos {
     grid-template-columns: 1fr;
   }

@@ -1,50 +1,48 @@
-import { useState } from 'react'
-
 import BandaEncabezado from '../components/secciones/BandaEncabezado.jsx'
-import FiltroCategorias from '../components/catalogo/FiltroCategorias.jsx'
 import LaCarta from '../components/catalogo/LaCarta.jsx'
-import ArmaTuTanda from '../components/secciones/ArmaTuTanda.jsx'
-import TresFormas from '../components/secciones/TresFormas.jsx'
-import BandaLlamada from '../components/secciones/BandaLlamada.jsx'
+import EscogeComoLoQuieres from '../components/secciones/EscogeComoLoQuieres.jsx'
+import TuPedido from '../components/secciones/TuPedido.jsx'
+import BarraPedido from '../components/ui/BarraPedido.jsx'
+import FotoArco from '../components/ui/FotoArco.jsx'
 import helados from '../data/helados.json'
-import { FILTRO_TODOS } from '../config.js'
+import { usePedido } from '../hooks/usePedido.js'
+import estilos from './Menu.module.css'
 
 /**
- * Vista Menú — docs/06-diseno.md §6.2, en el orden del documento.
+ * Vista Menú — docs/06-diseno.md §6.2, en el orden del documento (v4.0.0).
  *
- * El filtro vive aqui y no dentro de los chips porque gobierna a su hermano:
- * los chips dicen que categoria, la carta la pinta.
+ * El carrito vive aqui (hooks/usePedido) y baja por props a LaCarta, a
+ * TuPedido y a la barra flotante: los tres necesitan el mismo estado a la vez.
+ * Ya no hay filtro de categorias (los chips desaparecieron, §5.4): LaCarta
+ * recibe el catalogo completo y se reparte solo por categoria.
  */
 function Menu() {
-  const [categoria, setCategoria] = useState(FILTRO_TODOS)
-
-  const visibles =
-    categoria === FILTRO_TODOS
-      ? helados
-      : helados.filter((sabor) => sabor.categoria === categoria)
+  const pedido = usePedido()
+  const hayPedido = pedido.total > 0
 
   return (
-    <>
+    <div className={hayPedido ? estilos.espacioBarra : undefined}>
       <BandaEncabezado
         vista="Menú"
         titulo="El menú"
         acento="de la casa"
-        parrafo="Diez sabores, todos hechos por tandas pequeñas. Escoge el tuyo y lo coordinamos por WhatsApp."
-      >
-        <FiltroCategorias activa={categoria} onCambiar={setCategoria} />
-      </BandaEncabezado>
-
-      <LaCarta sabores={visibles} />
-      <ArmaTuTanda />
-      <TresFormas />
-
-      <BandaLlamada
-        titulo="¿Ya sabes"
-        acento="cuál quieres?"
-        parrafo="Dinos el sabor, la cantidad y para cuándo. Te respondemos por WhatsApp."
-        fondoPrevio="var(--crema)"
+        parrafo="Diez sabores de la casa y uno de temporada en edición limitada, todos con receta de familia. Escoge el tuyo y coordinamos tu pedido por WhatsApp."
+        media={
+          <FotoArco
+            variante="apaisada"
+            src="/img/real/vasitos-etiqueta.jpg"
+            alt="Vasitos de helado artesanal con la etiqueta de La Receta del Abuelo"
+            cargaDiferida={false}
+          />
+        }
       />
-    </>
+
+      <LaCarta sabores={helados} pedido={pedido} />
+      <EscogeComoLoQuieres />
+      <TuPedido pedido={pedido} sabores={helados} />
+
+      {hayPedido && <BarraPedido total={pedido.total} />}
+    </div>
   )
 }
 

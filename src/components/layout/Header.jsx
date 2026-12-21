@@ -17,6 +17,8 @@ import estilos from './Header.module.css'
  *     como tira con scroll horizontal (§5.2)
  *   - boton flotante de WhatsApp: P-16 cerrada en negativo (§8.3)
  *
+ * El boton "Pedir" embudea al pedido del Menu, no a Contacto (v4.0.0, §8.1).
+ *
  * El nombre de la marca ya NO es un h1: ese lugar es del titular del Hero.
  */
 const ENLACES = [
@@ -69,7 +71,7 @@ function Header() {
         </nav>
 
         {/* Siempre visible, tambien en movil: no se colapsa (§8.3) */}
-        <Boton to="/contacto" tamano="compacto">
+        <Boton to="/menu#tu-pedido" tamano="compacto">
           <IconoWhatsApp />
           Pedir
         </Boton>

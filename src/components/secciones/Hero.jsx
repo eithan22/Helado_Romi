@@ -25,32 +25,33 @@ function Hero() {
           </h1>
 
           <p className={estilos.sub}>
-            Nuestra pasión es hacer el helado más fresco y más sano, tanda por
-            tanda, con la receta que el Abuelo Chío lleva años repitiendo.
+            Helados artesanales, cremosos y con sabor a casa, hechos por
+            encargo con la receta de familia que el Abuelo Chío lleva años
+            repitiendo.
           </p>
 
           <div className={estilos.acciones}>
             <Boton to="/menu">Ver el menú</Boton>
-            <Boton to="/contacto" variante="enlace">
-              Pedir por WhatsApp
+            <Boton to="/menu#tu-pedido" variante="enlace">
+              Hacer mi pedido
             </Boton>
           </div>
         </div>
 
-        {/* El padding inferior e izquierdo del marco es el hueco de la polaroid */}
+        {/* El padding inferior del marco es el hueco donde cuelga la polaroid
+            (v4.0.0: ya no se superpone al arco, va debajo, §4.3/§4.4) */}
         <div className={estilos.marco}>
-          {/* shortcut: placeholders vectoriales en lugar de las fotos reales
-              (vasitos con etiqueta y el Abuelo con gorra, §7). Se reemplazan al
-              cerrar P-13/P-18; los alt ya son los definitivos. */}
+          {/* Fotos reales del canvas (§7) */}
           <FotoArco
-            src="/img/helados/fresa.svg"
+            variante="apaisada"
+            src="/img/real/vasitos-etiqueta.jpg"
             alt="Vasitos de helado artesanal con la etiqueta de La Receta del Abuelo"
             cargaDiferida={false}
           />
 
           <Polaroid
             className={estilos.polaroid}
-            src="/img/historia/tia.svg"
+            src="/img/real/abuelo-gorra.jpg"
             alt="El Abuelo Chío con su gorra y la camiseta de La Receta del Abuelo"
             pie="el Abuelo Chío"
           />

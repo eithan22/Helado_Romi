@@ -1,12 +1,18 @@
 /* ==========================================================================
-   BANDA DE ENCABEZADO DE VISTA INTERIOR — docs/06-diseno.md §5.3
+   CABECERA PARTIDA DE VISTA INTERIOR — docs/06-diseno.md §5.3 (v4.0.0)
    Ritmo vertical propio (§4.5), no usa .seccion.
    ========================================================================== */
 
 .banda {
-  padding-block: clamp(56px, 7vw, 96px) clamp(48px, 6vw, 80px);
+  padding-block: clamp(40px, 5vw, 72px) clamp(60px, 7vw, 100px);
   background-color: var(--rosa);
-  text-align: center;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: clamp(32px, 6vw, 88px);
+  align-items: center;
 }
 
 .migas {
@@ -25,7 +31,7 @@
 
 .titulo {
   margin-top: 14px;
-  font-size: clamp(42px, 6.2vw, 80px);
+  font-size: clamp(40px, 5.2vw, 68px);
 }
 
 .it {
@@ -38,9 +44,37 @@
 }
 
 .apoyo {
-  max-width: 620px;
-  margin-inline: auto;
+  max-width: 520px;
   margin-top: 16px;
   font-size: clamp(17px, 1.4vw, 19px);
   color: var(--gris);
+}
+
+.accion {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 28px;
+  margin-top: 24px;
+}
+
+.media {
+  width: 100%;
+  max-width: 480px;
+  justify-self: end;
+}
+
+@media (max-width: 900px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  .titulo {
+    font-size: clamp(38px, 10vw, 52px);
+  }
+
+  .media {
+    justify-self: center;
+    max-width: 400px;
+  }
 }

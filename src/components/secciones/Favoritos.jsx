@@ -17,11 +17,11 @@ import estilos from './Favoritos.module.css'
 // destacado dice CUALES son los cinco; esta lista dice EN QUE ORDEN se pintan,
 // que es el de §6.1.3 y no coincide con el orden de catalogo del JSON.
 const ORDEN_FAVORITOS = [
-  'chinola',
-  'fresa',
-  'coco',
-  'dulce-de-leche',
-  'morir-sonando',
+  'coco-leche',
+  'chinola-crema',
+  'fresa-crema',
+  'mango-chinola',
+  'morisonando',
 ]
 
 const FAVORITOS = ORDEN_FAVORITOS.map((id) =>
@@ -94,12 +94,11 @@ function Favoritos() {
                   >
                     <span className={estilos.fila}>
                       <span className={estilos.nombre}>{sabor.nombre}</span>
-                      <span className={estilos.precio}>{`RD$${sabor.precio}`}</span>
                     </span>
                     {/* Despliegue sin max-height magico: 0fr -> 1fr (§6.1.3) */}
                     <span className={estilos.desplegable}>
                       <span className={estilos.descripcion}>
-                        {sabor.descripcion}
+                        {sabor.descripcionFavorito || sabor.descripcion}
                       </span>
                     </span>
                   </button>
@@ -108,7 +107,7 @@ function Favoritos() {
             </ul>
 
             <Boton to="/menu" variante="enlace" className={estilos.verTodos}>
-              Ver los 10 sabores
+              Ver todos los sabores
             </Boton>
           </div>
 
@@ -120,7 +119,7 @@ function Favoritos() {
                   key={sabor.id}
                   className={`${estilos.foto} ${i === activo ? estilos.fotoActiva : ''}`}
                   /* alt="" : el boton de al lado ya dice el nombre del sabor (§7) */
-                  src={sabor.imagen}
+                  src={sabor.imagenFavorito || sabor.imagen}
                   alt=""
                   width="400"
                   height="400"

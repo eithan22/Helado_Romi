@@ -10,6 +10,7 @@ import estilos from './Boton.module.css'
  *   variante="leche"   .btn--leche el mismo boton sobre fondo fresa o vino
  *   variante="enlace"  .enlace     texto fresa con flecha que se desplaza
  *   tamano="compacto"  .nav .btn   46px / 15px, el del header
+ *   tamano="grande"    .btn--grande 60px / 17px, el de la cabecera de Contacto (v4.0.0, §5.8)
  *
  * No existe .btn--borde: esta declarado en el canvas pero no se usa en ninguna
  * vista, asi que no se construye. Tampoco hay estado :disabled (§5.8).
@@ -21,7 +22,7 @@ import estilos from './Boton.module.css'
  * no navega (hoy, el envio del formulario de Contacto, pendiente de P-23).
  *
  * @param {{ to?: string, href?: string, variante?: 'solido'|'leche'|'enlace',
- *           tamano?: 'normal'|'compacto', className?: string,
+ *           tamano?: 'normal'|'compacto'|'grande', className?: string,
  *           children: React.ReactNode }} props
  */
 function Boton({
@@ -38,6 +39,7 @@ function Boton({
     variante === 'enlace' ? estilos.enlace : estilos.pastilla,
     estilos[variante],
     tamano === 'compacto' && estilos.compacto,
+    tamano === 'grande' && estilos.grande,
     className,
   ]
     .filter(Boolean)

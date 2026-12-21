@@ -34,3 +34,20 @@
   margin-top: 8px;
   color: var(--gris);
 }
+
+/* ---------- Conector punteado (solo Contacto, v4.0.0 §5.9) ---------- */
+
+@media (min-width: 821px) {
+  .conector li {
+    position: relative;
+  }
+
+  .conector li:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    top: 29px;
+    left: 72px;
+    right: -32px;
+    border-top: 2px dotted var(--fresa-conector);
+  }
+}

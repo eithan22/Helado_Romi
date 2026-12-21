@@ -12,17 +12,17 @@ const PUNTOS = [
   {
     romano: 'i.',
     titulo: 'Solo por encargo',
-    texto: 'No hay vitrina parada: se bate cuando nos escribes.',
+    texto: 'No hay vitrina parada: cada pedido se agenda con tiempo.',
   },
   {
     romano: 'ii.',
-    titulo: 'Diez sabores fijos',
-    texto: 'Todo el año, más los especiales que nos pidas con tiempo.',
+    titulo: 'Once sabores',
+    texto: 'Diez sabores de la casa y uno de temporada en edición limitada.',
   },
   {
     romano: 'iii.',
-    titulo: 'Nada en polvo',
-    texto: 'Sin colorantes, sin saborizantes, sin mezclas. Leche y fruta.',
+    titulo: 'Hecho como en casa',
+    texto: 'Cremosos, deliciosos y con ingredientes de calidad.',
   },
 ]
 
@@ -31,11 +31,9 @@ function ComoEnLaCasa() {
     <>
       <section className={`seccion ${estilos.seccionRosa}`}>
         <div className={`contenedor ${estilos.rejilla}`}>
-          {/* shortcut: placeholder vectorial. La foto real es de vasitos
-              recién tapados (§7); se reemplaza al cerrar P-18. */}
           <FotoArco
             className={estilos.foto}
-            src="/img/helados/coco.svg"
+            src="/img/real/coco-con-leche.jpg"
             alt="Vasitos recién tapados, listos para entregar"
           />
 
@@ -45,8 +43,8 @@ function ComoEnLaCasa() {
             </h2>
 
             <p className={estilos.apoyo}>
-              Diez sabores fijos, fruta de verdad y nada de fórmulas raras. Si no
-              sabe como en casa, no sale de la cocina.
+              Sabores únicos y cremosos, ingredientes de calidad y receta de
+              familia. Si no sabe como en casa, no sale de la cocina.
             </p>
 
             <ul className={estilos.puntos}>

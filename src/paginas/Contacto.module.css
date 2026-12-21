@@ -13,3 +13,37 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* ---------- Sello circular de la cabecera (v4.0.0, §4.5/§6.4.1) ---------- */
+
+.sello {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 26px;
+  text-align: center;
+}
+
+.selloLogo {
+  width: 68%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 50%;
+  box-shadow: 0 26px 46px -24px rgba(62, 26, 36, 0.6);
+}
+
+.selloLeyenda {
+  font-family: var(--display);
+  font-size: clamp(24px, 2.4vw, 32px);
+  line-height: 1.1;
+}
+
+.it {
+  font-family: var(--italica);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 1.08em;
+  letter-spacing: 0;
+  color: var(--fresa);
+}

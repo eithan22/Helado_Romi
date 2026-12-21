@@ -23,7 +23,7 @@ function Inicio() {
       <BandaLlamada
         titulo="¿Lo quieres para"
         acento="este fin de semana?"
-        parrafo="Escríbenos con los sabores y la cantidad, y lo coordinamos. Para tandas grandes, avísanos con 24 horas."
+        parrafo="Elige tus sabores en el menú y envíanos tu pedido por WhatsApp."
       />
     </>
   )

@@ -1,4 +1,4 @@
-import { Clock, MapPin } from 'lucide-react'
+import { Info, MapPin } from 'lucide-react'
 
 import negocio from '../../data/negocio.json'
 import Boton from '../ui/Boton.jsx'
@@ -7,33 +7,27 @@ import IconoWhatsApp from '../ui/IconoWhatsApp.jsx'
 import estilos from './ViasContacto.module.css'
 
 /**
- * Vías de contacto — docs/06-diseno.md §6.4. Cuatro tarjetas.
+ * "Otras formas de encontrarnos" — docs/06-diseno.md §6.4.3 (v4.0.0).
  *
- * NO hay mapa embebido: la ubicacion se resuelve con la tarjeta de zona de
- * entrega y el pin (cierra P-08). Coherente con que no hay local de venta.
+ * Reemplaza a las cuatro tarjetas con ícono en círculo rosa de la v3.0.0: es
+ * una lista con filete, sin tarjeta ni fondo propio. El ícono ya no va en un
+ * círculo: es un SVG suelto de 24px en --fresa.
  *
- * Reloj y pin salen de lucide-react, que ya estaba instalado; WhatsApp e
- * Instagram van inline porque lucide no trae iconos de marca.
+ * El dato de WhatsApp ya NO es un enlace (el único wa.me de esta vista vive
+ * en el botón "Escribir por WhatsApp" de la cabecera, §6.4.1). La cuarta vía
+ * cambia de horario por horas a "Cómo se pide": no hay ningún dato de hora en
+ * todo el sitio (§9.3).
  */
-const URL_WHATSAPP = `https://wa.me/${negocio.whatsapp}`
 const URL_INSTAGRAM = `https://instagram.com/${negocio.instagram.replace('@', '')}`
 
-// Literal de §5.12/§6.4: el mismo agrupado que usa el pie. negocio.json tiene
-// el horario dia por dia y con otras horas; manda el diseno (06-diseno §9).
-const HORARIO = [
-  { dias: 'Lunes a viernes', horas: '9:00 AM – 7:00 PM' },
-  { dias: 'Sábado', horas: '9:00 AM – 4:00 PM' },
-  { dias: 'Domingo', horas: 'Solo encargos coordinados' },
-]
-
-function Via({ icono, etiqueta, children }) {
+function Otra({ icono, etiqueta, children }) {
   return (
-    <li className={estilos.via}>
+    <li className={estilos.otra}>
       <span className={estilos.icono} aria-hidden="true">
         {icono}
       </span>
       <div>
-        <h2 className={estilos.etiqueta}>{etiqueta}</h2>
+        <h3 className={estilos.etiqueta}>{etiqueta}</h3>
         {children}
       </div>
     </li>
@@ -42,62 +36,67 @@ function Via({ icono, etiqueta, children }) {
 
 function ViasContacto() {
   return (
-    <ul className={estilos.vias}>
-      <Via icono={<IconoWhatsApp />} etiqueta="WhatsApp">
-        <a
-          className={estilos.dato}
-          href={URL_WHATSAPP}
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          829-598-0857
-        </a>
-        <p className={estilos.nota}>
-          Es la vía más rápida. Te respondemos ahí mismo.
-        </p>
-      </Via>
+    <aside>
+      <h2 className={estilos.titulo}>
+        Otras formas <em className={estilos.it}>de encontrarnos</em>
+      </h2>
 
-      <Via icono={<IconoInstagram />} etiqueta="Instagram">
-        <a
-          className={estilos.dato}
-          href={URL_INSTAGRAM}
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          {negocio.instagram}
-        </a>
-        <p className={estilos.nota}>
-          Ahí publicamos los sabores del momento y las tandas del día.
-        </p>
-        <Boton
-          href={URL_INSTAGRAM}
-          variante="enlace"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Ver el Instagram
-        </Boton>
-      </Via>
+      <ul className={estilos.otras}>
+        <Otra icono={<IconoWhatsApp />} etiqueta="WhatsApp">
+          {/* No es enlace: el wa.me de esta vista vive en la cabecera (§6.4.3) */}
+          <p className={estilos.dato}>829-598-0857</p>
+          <p className={estilos.nota}>
+            Es la vía más rápida. Te respondemos ahí mismo.
+          </p>
+        </Otra>
 
-      <Via icono={<MapPin />} etiqueta="Zona de entrega">
-        <p className={estilos.dato}>Santo Domingo, D.N.</p>
-        <p className={estilos.nota}>
-          Coordinamos entrega o recogida al confirmar el pedido. No hay local de
-          venta al paso.
-        </p>
-      </Via>
+        <Otra icono={<IconoInstagram />} etiqueta="Instagram">
+          <a
+            className={estilos.dato}
+            href={URL_INSTAGRAM}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {negocio.instagram}
+          </a>
+          <p className={estilos.nota}>
+            Ahí publicamos los sabores del momento y las tandas del día.
+          </p>
+          <Boton
+            href={URL_INSTAGRAM}
+            variante="enlace"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Ver el Instagram
+          </Boton>
+        </Otra>
 
-      <Via icono={<Clock />} etiqueta="Horario para pedidos">
-        <dl className={estilos.horario}>
-          {HORARIO.map((dia) => (
-            <div key={dia.dias}>
-              <dt>{dia.dias}</dt>
-              <dd>{dia.horas}</dd>
+        <Otra icono={<MapPin />} etiqueta="Zona de entrega">
+          <p className={estilos.dato}>Santo Domingo, D.N.</p>
+          <p className={estilos.nota}>
+            Coordinamos la entrega al confirmar tu pedido.
+          </p>
+        </Otra>
+
+        <Otra icono={<Info />} etiqueta="Cómo se pide">
+          <dl className={estilos.horario}>
+            <div>
+              <dt>Pedidos</dt>
+              <dd>Por encargo, por WhatsApp</dd>
             </div>
-          ))}
-        </dl>
-      </Via>
-    </ul>
+            <div>
+              <dt>Entrega</dt>
+              <dd>Agendada con tiempo</dd>
+            </div>
+            <div>
+              <dt>Sabores</dt>
+              <dd>Diez, más uno de temporada</dd>
+            </div>
+          </dl>
+        </Otra>
+      </ul>
+    </aside>
   )
 }
 

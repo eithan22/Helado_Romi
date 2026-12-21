@@ -1,62 +1,37 @@
-import FotoArco from '../ui/FotoArco.jsx'
-import Polaroid from '../ui/Polaroid.jsx'
 import estilos from './LaHistoria.module.css'
 
 /**
- * La historia — docs/06-diseno.md §6.3.2. Arco con la polaroid encima a la
- * izquierda, y a la derecha el titular con los tres parrafos de marca.
+ * La historia — docs/06-diseno.md §6.3.2 (v4.0.0). Ya no lleva foto: es un
+ * bloque centrado de 760px, con el primer párrafo destacado a modo de
+ * entradilla (más grande y en --vino, no en --gris).
  *
- * Los tres parrafos van literales aqui y NO desde negocio.json: el JSON tiene
- * una version con una palabra de mas ("Él es quien le pone el nombre"). Manda
- * el canvas hasta que Planificacion alinee el dato, igual que con el horario
- * del pie y el eslogan del Header (06-diseno §9).
- *
- * La polaroid es mas chica que la del Hero: clamp(140px,15vw,180px) (§4.4).
+ * Los tres parrafos van literales aqui y ahora SI coinciden con
+ * negocio.json.historia.texto (se alinearon los dos en esta version).
  */
 function LaHistoria() {
   return (
     <section className="seccion">
-      <div className={`contenedor ${estilos.rejilla}`}>
-        <div className={estilos.marco}>
-          {/* shortcut: placeholders vectoriales. Las fotos reales son el Abuelo
-              con un vasito de fresa y el Abuelo con gorra (§7); se reemplazan
-              al cerrar P-18. */}
-          <FotoArco
-            src="/img/helados/fresa.svg"
-            alt="El Abuelo Chío sosteniendo uno de sus vasitos de fresa"
-          />
+      <div className={`contenedor ${estilos.centro}`}>
+        <h2 className={estilos.titulo}>
+          Todo empezó por una <em className={estilos.it}>receta de la casa</em>
+        </h2>
 
-          <Polaroid
-            className={estilos.polaroid}
-            src="/img/historia/tia.svg"
-            alt="El Abuelo Chío con su gorra"
-            pie="el Abuelo Chío"
-          />
-        </div>
+        <p className={estilos.destacado}>
+          La Receta del Abuelo nació en una cocina de Santo Domingo, con una
+          receta que lleva años pasando de mano en mano en la familia. Nada de
+          fórmulas raras: ingredientes de calidad y mucho cariño.
+        </p>
 
-        <div>
-          <h2 className={estilos.titulo}>
-            Todo empezó por una <em className={estilos.it}>receta de la casa</em>
-          </h2>
+        <p className={estilos.parrafo}>
+          El Abuelo Chío es la cara de todo esto. Él le pone el nombre, el
+          humor y el gusto por hacer las cosas despacio. Por eso cada tanda
+          sale pequeña: si no sabe como en casa, no sale.
+        </p>
 
-          <p className={estilos.parrafo}>
-            La Receta del Abuelo nació en una cocina de Santo Domingo, con una
-            receta que lleva años pasando de mano en mano en la familia. Nada de
-            fórmulas raras: leche, fruta de verdad y paciencia.
-          </p>
-
-          <p className={estilos.parrafo}>
-            El Abuelo Chío es la cara de todo esto. Él le pone el nombre, el
-            humor y el gusto por hacer las cosas despacio. Por eso cada tanda
-            sale pequeña: si no sabe como en casa, no sale.
-          </p>
-
-          <p className={estilos.parrafo}>
-            Hoy lo preparamos por encargo. Nos escribes, elegimos juntos los
-            sabores y te lo tenemos listo. Así de sencillo, como lo haría la
-            familia.
-          </p>
-        </div>
+        <p className={estilos.parrafo}>
+          Hoy lo preparamos por encargo: nos escribes, agendamos tu pedido y
+          te llega congeladito.
+        </p>
       </div>
     </section>
   )

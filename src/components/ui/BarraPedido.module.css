@@ -1,0 +1,33 @@
+/* ==========================================================================
+   BARRA FLOTANTE DEL PEDIDO — docs/06-diseno.md §5.7
+   z-index 60: por encima de la cabecera pegajosa (50, Header.module.css).
+   ========================================================================== */
+
+.barra {
+  position: fixed;
+  z-index: 60;
+  left: 50%;
+  bottom: 16px;
+  translate: -50% 0;
+  width: min(560px, calc(100% - 24px));
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 10px 10px 10px 22px;
+  border-radius: var(--radio-pastilla);
+  background-color: var(--vino);
+  color: var(--leche);
+  box-shadow: var(--sombra-barra);
+}
+
+.texto {
+  font-size: 14px;
+  color: var(--rosa-2);
+}
+
+@media (max-width: 480px) {
+  .barra {
+    padding-left: 16px;
+  }
+}

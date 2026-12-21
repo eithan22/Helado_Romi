@@ -1,0 +1,6 @@
+/* Reserva espacio para que la barra flotante del pedido no tape el final de
+   la pagina (el boton "Enviar mi pedido" y el pie) — docs/06-diseno.md §11.3. */
+
+.espacioBarra {
+  padding-bottom: 86px;
+}

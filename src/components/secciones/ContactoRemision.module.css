@@ -1,0 +1,40 @@
+/* ==========================================================================
+   "PARA PEDIR, VE AL MENÚ" — docs/06-diseno.md §6.4.2 (v4.0.0)
+   ========================================================================== */
+
+.form {
+  padding: clamp(28px, 4vw, 44px);
+  border-radius: var(--r);
+  background-color: var(--blanco);
+  box-shadow: var(--sombra);
+}
+
+.titulo {
+  font-size: clamp(28px, 3vw, 36px);
+}
+
+.it {
+  font-family: var(--italica);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 1.08em;
+  letter-spacing: 0;
+  color: var(--fresa);
+}
+
+.apoyo {
+  margin-top: 8px;
+  color: var(--gris);
+}
+
+.boton {
+  width: 100%;
+  margin-top: 28px;
+}
+
+.nota {
+  margin-top: 12px;
+  text-align: center;
+  font-size: 15px;
+  color: var(--gris);
+}

@@ -72,4 +72,12 @@
 
   /* ---------- Layout del header (usado por src/config.js) ---------- */
   --alto-header: 120px; /* 86 de la fila + 34 del toldo (§5.2 y §4.1) */
+
+  /* ---------- Geometria y sombras nuevas de la v4.0.0 (carrito y cabecera partida) ---------- */
+  --radio-apaisada: 22px; /* FotoArco variante="apaisada", marco de categoria, caja del pedido */
+  --sombra-pedido: 0 18px 44px rgba(62, 26, 36, 0.1);
+  --sombra-barra: 0 14px 36px rgba(62, 26, 36, 0.35);
+  --fresa-conector: rgba(179, 48, 76, 0.45); /* conector punteado entre los 3 pasos de Contacto */
+  --linea-filete: rgba(62, 26, 36, 0.2); /* filetes de EscogeComoLoQuieres, LoQueNoCambia y MisionVision */
+  --linea-crema: rgba(62, 26, 36, 0.16); /* separador de fila de LaCarta sobre fondo crema (Cremosos) */
 }

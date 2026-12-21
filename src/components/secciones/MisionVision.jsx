@@ -2,17 +2,18 @@ import Feston from '../ui/Feston.jsx'
 import estilos from './MisionVision.module.css'
 
 /**
- * Misión y visión — docs/06-diseno.md §6.3.3.
+ * Misión y visión — docs/06-diseno.md §6.3.4 (v4.0.0). Perdió las tarjetas con
+ * sombra de la v3.0.0: ahora es la misma tira de 2 columnas con filete central
+ * que ya usan EscogeComoLoQuieres y LoQueNoCambia.
  *
- * El cuerpo de las dos tarjetas va en Young Serif, no en Figtree: es la unica
- * excepcion deliberada de la escala (§3.4), para que se lean como declaracion
- * y no como texto corrido.
+ * El cuerpo va en Young Serif, no en Figtree: es la unica excepcion deliberada
+ * de la escala (§3.4), para que se lea como declaracion y no como texto corrido.
  */
-const TARJETAS = [
+const ITEMS = [
   {
     titulo: 'Misión',
     texto:
-      'Hacer helado artesanal fresco y sano, por encargo y en tandas pequeñas, con la receta de la familia: leche, fruta de verdad y nada en polvo, para que cada pedido sepa a hecho en casa.',
+      'Hacer helados artesanales cremosos y con sabor dominicano, por encargo y con la receta de la familia, para que cada pedido sepa a hecho en casa.',
   },
   {
     titulo: 'Visión',
@@ -24,8 +25,11 @@ const TARJETAS = [
 function MisionVision() {
   return (
     <>
-      {/* Anuncia la seccion rosa que viene (§4.2) */}
-      <Feston color="var(--rosa)" />
+      {/* El bloque anterior (Lo que no cambia) es crema: envolver el feston
+          en ese fondo o quedaria una franja clara de 22px (§2.2 regla 6) */}
+      <div style={{ backgroundColor: 'var(--crema)' }}>
+        <Feston color="var(--rosa)" />
+      </div>
 
       <section className={`seccion ${estilos.seccionRosa}`}>
         <div className="contenedor">
@@ -33,11 +37,11 @@ function MisionVision() {
             Misión y <em className={estilos.it}>visión</em>
           </h2>
 
-          <ul className={estilos.tarjetas}>
-            {TARJETAS.map((tarjeta) => (
-              <li key={tarjeta.titulo} className={estilos.tarjeta}>
-                <h3 className={estilos.tituloTarjeta}>{tarjeta.titulo}</h3>
-                <p className={estilos.texto}>{tarjeta.texto}</p>
+          <ul className={estilos.mv}>
+            {ITEMS.map((item) => (
+              <li key={item.titulo} className={estilos.item}>
+                <h3 className={estilos.itemTitulo}>{item.titulo}</h3>
+                <p className={estilos.texto}>{item.texto}</p>
               </li>
             ))}
           </ul>
