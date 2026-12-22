@@ -1,15 +1,15 @@
 /* Media de la cabecera partida de Nosotros — docs/06-diseno.md §5.3/§4.4.
-   Mismo patron que Hero.module.css: el marco reserva el hueco debajo de la
-   foto donde cuelga la polaroid, sin superponerse. */
+   Mismo patron que Hero.module.css: el marco reserva el hueco para que la
+   polaroid se superponga a la esquina inferior izquierda de la foto. */
 
 .marco {
   position: relative;
-  padding-bottom: clamp(190px, 17vw, 230px);
+  padding-bottom: 185px;
 }
 
 .polaroid {
   position: absolute;
-  left: 12px;
+  left: 0;
   bottom: 0;
   width: clamp(140px, 15vw, 180px);
 }

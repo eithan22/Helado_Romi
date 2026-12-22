@@ -30,7 +30,8 @@ function Nosotros() {
           </Boton>
         }
         media={
-          // El padding inferior del marco es el hueco donde cuelga la polaroid.
+          // El padding del marco reserva el hueco donde la polaroid se
+          // superpone a la esquina inferior izquierda del arco.
           // Fotos reales del canvas (§7)
           <div className={estilos.marco}>
             <FotoArco

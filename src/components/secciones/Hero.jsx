@@ -38,8 +38,8 @@ function Hero() {
           </div>
         </div>
 
-        {/* El padding inferior del marco es el hueco donde cuelga la polaroid
-            (v4.0.0: ya no se superpone al arco, va debajo, §4.3/§4.4) */}
+        {/* El padding del marco reserva el hueco donde la polaroid se
+            superpone a la esquina inferior izquierda del arco (§4.3/§4.4) */}
         <div className={estilos.marco}>
           {/* Fotos reales del canvas (§7) */}
           <FotoArco

@@ -54,15 +54,15 @@
 
 .marco {
   position: relative;
-  /* Hueco debajo de la foto donde cuelga la polaroid, sin superponerse
-     (v4.0.0, §4.4) */
-  padding-bottom: clamp(200px, 17vw, 240px);
+  /* Hueco para que la polaroid sobresalga sin recortarse: solape ligero
+     sobre la esquina inferior izquierda del arco (igual que el artifact, §4.4) */
+  padding-bottom: 200px;
 }
 
-/* Solo el ancho y la posicion debajo del arco: el resto lo pone ui/Polaroid */
+/* Solo el ancho y la posicion sobre el arco: el resto lo pone ui/Polaroid */
 .polaroid {
   position: absolute;
-  left: 14px;
+  left: 0;
   bottom: 0;
   width: clamp(150px, 16vw, 196px);
 }

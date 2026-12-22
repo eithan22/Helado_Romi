@@ -48,7 +48,7 @@ flujo**: el catálogo, el modelo de pedido y la estructura de tres de las cuatro
 | 12 | **`.pcab` (banda de encabezado rosa) desaparece**: las tres vistas interiores usan ahora una **cabecera partida `.split`** con foto | §5.3 |
 | 13 | **El botón «Pedir» del header apunta a `/menu#tu-pedido`**, ya no a `/contacto`. Todo el sitio embudea al Menú | §8.1 |
 | 14 | **El arco solo sobrevive en 3 sitios**; el hero de Inicio, Menú y Nosotros pasó a rectángulo 14/9 con radio 22px | §4.3 |
-| 15 | **La polaroid ya no se superpone a la foto**: cuelga debajo | §4.4 |
+| 15 | ~~La polaroid ya no se superpone a la foto: cuelga debajo~~ — revertido: el artifact la mantiene superpuesta a la esquina del arco | §4.4 |
 | 16 | La banda de llamada final queda **solo en Inicio y Nosotros** (el Menú la pierde) | §5.9 |
 
 ### 0.3 Qué se verificó **idéntico** (no hace falta releerlo)
@@ -388,18 +388,19 @@ suaves. **Contacto ya no tiene foto de cabecera** (§6.4.1).
 > No lo cambio por mi cuenta porque es una edición deliberada del cliente, pero lo dejo como
 > **P-28** para que lo decida.
 
-### 4.4 La polaroid del Abuelo Chío — **cambió de posición**
+### 4.4 La polaroid del Abuelo Chío — **superpuesta a la esquina del arco**
 
 Marco blanco con padding `10px 10px 0`, girado −5°, pie de foto en itálica «el Abuelo Chío»,
 foto interior `4/5` con `object-position: 50% 12%`, sombra `0 22px 40px -18px rgba(62,26,36,.55)`.
 
-**Antes** se superponía a la esquina inferior izquierda del arco. **Ahora cuelga debajo:** el
-contenedor reserva el hueco con `padding-bottom` y la polaroid se ancla en `bottom: 0`.
+Se superpone, ligeramente, a la esquina inferior izquierda del arco: el contenedor reserva
+un hueco con `padding-bottom` para que la polaroid no se recorte, y la polaroid se ancla en
+`left: 0; bottom: 0`, montándose apenas sobre el borde inferior de la foto (no hundida en ella).
 
-| Vista | Ancho | Hueco reservado | Desplazamiento | Pie de foto |
-|---|---|---|---|---|
-| Inicio (`.hero__fotos`) | `clamp(150px,16vw,196px)` | `padding-bottom: clamp(200px,17vw,240px)` | `left: 14px` | 20px, color `--vino` |
-| Nosotros (`.nhero__fotos`) | `clamp(140px,15vw,180px)` | `padding-bottom: clamp(190px,17vw,230px)` | `left: 12px` | 19px, color heredado |
+| Vista | Ancho | Hueco reservado (`padding-bottom` del marco) | Pie de foto |
+|---|---|---|---|
+| Inicio (`.hero__fotos`) | `clamp(150px,16vw,196px)` | `200px` | 20px, color `--vino` |
+| Nosotros (`.nhero__fotos`) | `clamp(140px,15vw,180px)` | `185px` | 19px, color heredado |
 
 Sigue siendo el gesto humano de la marca: **la cara del Abuelo aparece en las dos vistas donde
 se cuenta la historia**, nunca recortada en círculo, siempre como foto impresa.
@@ -757,7 +758,7 @@ Rejilla `1.1fr / .9fr`, `gap: clamp(40px,6vw,88px)`, centrada verticalmente; 1 c
   acciones: `.btn` **«Ver el menú»** → `/menu` y `.enlace` **«Hacer mi pedido»** →
   `/menu#tu-pedido` *(antes «Pedir por WhatsApp» → `/contacto`)*.
 - Derecha: **rectángulo apaisado 14/9 radio 22px** (vasitos con etiqueta de la marca) con la
-  polaroid del Abuelo Chío **colgando debajo**, no superpuesta (§4.4).
+  polaroid del Abuelo Chío **superpuesta a su esquina inferior izquierda** (§4.4).
 - El círculo rosa decorativo `.hero::before` sigue en `display: none`. No lo implementes.
 
 #### 6.1.2 Cinta de sabores — ahora 11 nombres
@@ -1057,7 +1058,7 @@ festón → Misión y visión → festón → banda de llamada → pie. **Cinco 
 #### 6.3.1 Cabecera partida
 
 §5.3. `h1` «La familia detrás *de cada tanda*», línea de apoyo nueva, `.enlace` «Ver el menú →»,
-y a la derecha la foto 14/9 con la polaroid colgando debajo.
+y a la derecha la foto 14/9 con la polaroid superpuesta a su esquina inferior izquierda.
 
 #### 6.3.2 La historia — **ahora a una columna, sin foto**
 
